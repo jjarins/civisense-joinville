@@ -1,9 +1,15 @@
 import {
   OCCURRENCE_CATEGORIES,
+  OCCURRENCE_KINDS,
   OCCURRENCE_STATUSES,
   SEVERITY_LEVELS,
 } from "@/lib/constants";
-import type { OccurrenceCategory, OccurrenceStatus, Severity } from "@/lib/types";
+import type {
+  OccurrenceCategory,
+  OccurrenceKind,
+  OccurrenceStatus,
+  Severity,
+} from "@/lib/types";
 
 const dateTimeFormatter = new Intl.DateTimeFormat("pt-BR", {
   dateStyle: "medium",
@@ -31,7 +37,18 @@ export function getCategoryMeta(category: OccurrenceCategory) {
     value: "other" as const,
     label: "Outro",
     shortLabel: "Outro",
+    kind: "mixed" as const,
     color: "#475569",
+  };
+}
+
+export function getKindMeta(kind: OccurrenceKind) {
+  return OCCURRENCE_KINDS.find((item) => item.value === kind) ?? {
+    value: "mixed" as const,
+    label: "Mista",
+    pluralLabel: "Mistas",
+    description: "Impactos ambientais com reflexo na infraestrutura",
+    color: "#7c3aed",
   };
 }
 

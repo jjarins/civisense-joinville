@@ -147,6 +147,14 @@ select:disabled {
     radial-gradient(circle at 85% 60%, rgb(37 99 235 / 0.13), transparent 32%);
 }
 
+.hero-city-map {
+  background-image:
+    linear-gradient(var(--hero-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px),
+    radial-gradient(circle at 52% 44%, rgb(14 165 233 / 0.16), transparent 38%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+}
+
 .surface-card {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);

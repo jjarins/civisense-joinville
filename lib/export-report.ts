@@ -1,4 +1,9 @@
-import { getCategoryMeta, getSeverityMeta, getStatusMeta } from "@/lib/format";
+import {
+  getCategoryMeta,
+  getKindMeta,
+  getSeverityMeta,
+  getStatusMeta,
+} from "@/lib/format";
 import type { OccurrenceFilters, OccurrenceListPayload } from "@/lib/types";
 
 function escapeHtml(value: string): string {
@@ -26,6 +31,7 @@ function filterDescription(filters: OccurrenceFilters): string[] {
   const descriptions: string[] = [];
   if (filters.search) descriptions.push(`Busca: “${filters.search}”`);
   if (filters.neighborhood !== "all") descriptions.push(`Bairro: ${filters.neighborhood}`);
+  if (filters.kind !== "all") descriptions.push(`Tipo: ${getKindMeta(filters.kind).label}`);
   if (filters.category !== "all") descriptions.push(`Categoria: ${getCategoryMeta(filters.category).label}`);
   if (filters.severity !== "all") descriptions.push(`Gravidade: ${getSeverityMeta(filters.severity).label}`);
   if (filters.status !== "all") descriptions.push(`Status: ${getStatusMeta(filters.status).label}`);
@@ -46,6 +52,7 @@ export function buildStandaloneReport(
           <td>${escapeHtml(formatDateTime(occurrence.happenedAt))}</td>
           <td><strong>${escapeHtml(occurrence.title)}</strong><br><span>${escapeHtml(occurrence.description)}</span></td>
           <td>${escapeHtml(getCategoryMeta(occurrence.category).label)}</td>
+          <td>${escapeHtml(getKindMeta(occurrence.kind).label)}</td>
           <td>${escapeHtml(getSeverityMeta(occurrence.severity).label)}</td>
           <td>${escapeHtml(getStatusMeta(occurrence.status).label)}</td>
           <td>${escapeHtml(occurrence.neighborhood)}<br><span>${escapeHtml(occurrence.address)}</span></td>
@@ -102,8 +109,8 @@ export function buildStandaloneReport(
     <h2>Registros</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Observada em</th><th>Ocorrência</th><th>Categoria</th><th>Gravidade</th><th>Status</th><th>Local</th><th>Origem</th></tr></thead>
-        <tbody>${rows || '<tr><td colspan="7">Nenhuma ocorrência corresponde aos filtros.</td></tr>'}</tbody>
+        <thead><tr><th>Observada em</th><th>Ocorrência</th><th>Categoria</th><th>Tipo</th><th>Gravidade</th><th>Status</th><th>Local</th><th>Origem</th></tr></thead>
+        <tbody>${rows || '<tr><td colspan="8">Nenhuma ocorrência corresponde aos filtros.</td></tr>'}</tbody>
       </table>
     </div>
     <footer>CiviSense Joinville · Projeto acadêmico e colaborativo · Emergências: Defesa Civil 199 / Bombeiros Voluntários 193</footer>

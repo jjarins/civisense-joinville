@@ -7,6 +7,7 @@ import { FormField, controlClassName } from "@/components/ui/FormField";
 import {
   JOINVILLE_NEIGHBORHOODS,
   OCCURRENCE_CATEGORIES,
+  OCCURRENCE_KINDS,
   OCCURRENCE_STATUSES,
   SEVERITY_LEVELS,
 } from "@/lib/constants";
@@ -64,7 +65,7 @@ export function FilterPanel({
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
         <FormField id="filter-search" label="Buscar" className="md:col-span-2">
           <div className="relative">
             <Search
@@ -81,6 +82,24 @@ export function FilterPanel({
               autoComplete="off"
             />
           </div>
+        </FormField>
+
+        <FormField id="filter-kind" label="Tipo">
+          <select
+            id="filter-kind"
+            value={filters.kind}
+            onChange={(event) =>
+              onChange("kind", event.target.value as OccurrenceFilters["kind"])
+            }
+            className={controlClassName}
+          >
+            <option value="all">Todos os tipos</option>
+            {OCCURRENCE_KINDS.map((kind) => (
+              <option key={kind.value} value={kind.value}>
+                {kind.label}
+              </option>
+            ))}
+          </select>
         </FormField>
 
         <FormField id="filter-neighborhood" label="Bairro">

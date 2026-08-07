@@ -11,8 +11,10 @@ Aplicação cívica colaborativa para registrar, localizar, filtrar e acompanhar
 - Cadastro completo com validação duplicada no cliente e servidor.
 - Seleção da localização no mapa ou por geolocalização do navegador.
 - Mapa Leaflet com marcadores por categoria e detalhe acessível em lista.
-- Busca e filtros combinados por bairro, categoria, gravidade, status e período.
-- Indicadores, distribuições e ranking de bairros atualizados pelo recorte.
+- Limites oficiais dos bairros consultados no SIMGeo, com fallback seguro.
+- Busca e filtros combinados por tipo, bairro, categoria, gravidade, status e período.
+- Indicadores, evolução mensal e ranking de bairros atualizados pelo recorte.
+- Classificação das ocorrências como urbanas, climáticas ou mistas.
 - Histórico de status por ocorrência.
 - Relatório HTML autônomo, seguro e legível sem internet.
 - Tema claro/escuro, interface responsiva e suporte a movimento reduzido.
@@ -54,7 +56,7 @@ Copy-Item .env.example .env.local
 | Variável                  | Obrigatória | Padrão                  | Uso                                                 |
 | ------------------------- | ----------- | ----------------------- | --------------------------------------------------- |
 | `CIVISENSE_DATABASE_PATH` | Não         | `./data/civisense.db`   | Caminho do SQLite, absoluto ou relativo ao projeto  |
-| `NEXT_PUBLIC_SITE_URL`    | Em produção | `http://localhost:3000` | URL usada em canonical, sitemap e metadados sociais |
+| `NEXT_PUBLIC_SITE_URL`    | Não         | URL local ou da Vercel | URL usada em canonical, sitemap e metadados sociais |
 
 Não versione `.env.local` nem bancos reais. Ambos já estão cobertos pelo `.gitignore`.
 
@@ -81,16 +83,17 @@ npm start
 
 ## API
 
-Todas as respostas são JSON e usam `Cache-Control: no-store`.
+Todas as respostas são JSON. Ocorrências e saúde não são armazenadas em cache; a camada territorial usa cache diário e falha segura.
 
 | Método | Rota                   | Descrição                             |
 | ------ | ---------------------- | ------------------------------------- |
 | `GET`  | `/api/health`          | Saúde da aplicação e do banco         |
+| `GET`  | `/api/neighborhoods`   | Limites oficiais generalizados do SIMGeo |
 | `GET`  | `/api/occurrences`     | Lista, filtros e resumo do recorte    |
 | `POST` | `/api/occurrences`     | Cria uma ocorrência validada          |
 | `GET`  | `/api/occurrences/:id` | Detalhe e histórico de uma ocorrência |
 
-Filtros aceitos em `GET /api/occurrences`: `search`, `neighborhood`, `category`, `severity`, `status`, `startDate` e `endDate`.
+Filtros aceitos em `GET /api/occurrences`: `search`, `kind`, `neighborhood`, `category`, `severity`, `status`, `startDate` e `endDate`.
 
 Exemplo de criação:
 
@@ -125,6 +128,14 @@ O projeto gera um servidor Node.js standalone. Publique-o em uma plataforma que 
 
 SQLite local não é armazenamento persistente adequado para funções serverless da Vercel. Para hospedar nessa arquitetura, migre o repositório para um banco persistente, como Postgres, antes de receber relatos reais. Não apresente uma implantação efêmera como ambiente de produção.
 
+Um Preview da Vercel pode ser criado para demonstração:
+
+```bash
+npx vercel deploy
+```
+
+Nesse ambiente, o CiviSense usa automaticamente um SQLite temporário. Cadastro, filtros e histórico funcionam durante a demonstração, mas os registros podem desaparecer quando a função for reiniciada. A própria interface exibe esse aviso.
+
 ## Segurança, privacidade e dados
 
 - O formulário não solicita e-mail ou telefone; o nome é opcional.
@@ -145,8 +156,15 @@ hooks/        sincronização cliente/API
 lib/          banco, repositório, schemas, tipos e relatório
 scripts/      seed e preparação do artefato standalone
 tests/unit/   validação, persistência e exportação segura
-docs/         pré-projeto original
+docs/         pré-projeto, requisitos, modelagem e decisões
 ```
+
+Documentação para avaliação:
+
+- [Pré-projeto](./docs/pre_projeto.md)
+- [Requisitos e evidências](./docs/requisitos-e-validacao.md)
+- [Modelagem do banco](./docs/modelagem.md)
+- [Decisões técnicas](./docs/decisoes-tecnicas.md)
 
 As decisões de produto e design estão em [`CONTEXT.md`](./CONTEXT.md), [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md), [`REFERENCES.md`](./REFERENCES.md) e [`TASKS.md`](./TASKS.md).
 

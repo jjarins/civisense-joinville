@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 import { CategoryIcon } from "@/components/CategoryIcon";
-import { SeverityBadge, StatusBadge } from "@/components/OccurrenceBadges";
+import { KindBadge, SeverityBadge, StatusBadge } from "@/components/OccurrenceBadges";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
@@ -113,6 +113,7 @@ export function OccurrenceDetailDialog({ id, open, onClose }: OccurrenceDetailDi
           <article>
             <div className="flex flex-wrap items-center gap-2">
               {detail.isDemo ? <Badge tone="info">Demonstração</Badge> : <Badge>Comunidade</Badge>}
+              <KindBadge kind={detail.kind} />
               <StatusBadge status={detail.status} />
               <SeverityBadge severity={detail.severity} />
             </div>

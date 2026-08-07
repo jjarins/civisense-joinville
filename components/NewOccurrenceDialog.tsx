@@ -17,7 +17,7 @@ import {
   OCCURRENCE_CATEGORIES,
   SEVERITY_LEVELS,
 } from "@/lib/constants";
-import { toLocalDateTimeInput } from "@/lib/format";
+import { getCategoryMeta, getKindMeta, toLocalDateTimeInput } from "@/lib/format";
 import {
   createOccurrenceSchema,
   type CreateOccurrenceInput,
@@ -246,7 +246,13 @@ export function NewOccurrenceDialog({
             </FormField>
 
             <div className="grid gap-5 sm:grid-cols-2">
-              <FormField id="occurrence-category" label="Categoria" required error={errors.category}>
+              <FormField
+                id="occurrence-category"
+                label="Categoria"
+                hint={`Tipo: ${getKindMeta(getCategoryMeta(form.category).kind).label}`}
+                required
+                error={errors.category}
+              >
                 <select
                   id="occurrence-category"
                   value={form.category}

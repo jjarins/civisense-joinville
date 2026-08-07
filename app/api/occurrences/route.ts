@@ -12,6 +12,7 @@ export async function GET(request: Request): Promise<Response> {
   const parsed = occurrenceFiltersSchema.safeParse({
     search: searchParams.get("search") ?? "",
     neighborhood: searchParams.get("neighborhood") ?? "all",
+    kind: searchParams.get("kind") ?? "all",
     category: searchParams.get("category") ?? "all",
     severity: searchParams.get("severity") ?? "all",
     status: searchParams.get("status") ?? "all",

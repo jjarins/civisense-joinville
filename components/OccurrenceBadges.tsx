@@ -1,8 +1,14 @@
 import { Circle } from "lucide-react";
 
 import { Badge } from "@/components/ui/Badge";
-import { getSeverityMeta, getStatusMeta } from "@/lib/format";
-import type { OccurrenceStatus, Severity } from "@/lib/types";
+import { getKindMeta, getSeverityMeta, getStatusMeta } from "@/lib/format";
+import type { OccurrenceKind, OccurrenceStatus, Severity } from "@/lib/types";
+
+export function KindBadge({ kind }: { kind: OccurrenceKind }) {
+  const meta = getKindMeta(kind);
+  const tone = kind === "urban" ? "info" : kind === "climatic" ? "success" : "neutral";
+  return <Badge tone={tone}>Ocorrência {meta.label}</Badge>;
+}
 
 export function SeverityBadge({ severity }: { severity: Severity }) {
   const meta = getSeverityMeta(severity);

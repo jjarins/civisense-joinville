@@ -1,4 +1,4 @@
-import { BarChart3, Layers3, MapPin } from "lucide-react";
+import { Layers3, MapPin, TrendingUp } from "lucide-react";
 
 import type { CountByLabel, OccurrenceSummary } from "@/lib/types";
 
@@ -43,11 +43,24 @@ export function InsightsPanel({ summary }: { summary: OccurrenceSummary }) {
             <Layers3 className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
-            <h3 className="font-bold">Por categoria</h3>
-            <p className="text-xs text-muted">Distribuição dos registros</p>
+            <h3 className="font-bold">Tipos e categorias</h3>
+            <p className="text-xs text-muted">Natureza dos registros</p>
           </div>
         </div>
-        <Bars items={summary.byCategory} emptyLabel="Nenhuma categoria neste recorte." />
+        <ul className="mt-4 grid grid-cols-3 gap-2" aria-label="Distribuição por tipo">
+          {summary.byKind.map((item) => (
+            <li key={item.value} className="rounded-xl bg-surface-muted p-2.5 text-center">
+              <strong className="font-data block text-lg" style={{ color: item.color }}>
+                {item.count}
+              </strong>
+              <span className="text-[0.7rem] font-semibold text-muted">{item.label}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 border-t border-border pt-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Categorias</p>
+          <Bars items={summary.byCategory} emptyLabel="Nenhuma categoria neste recorte." />
+        </div>
       </article>
 
       <article className="surface-card p-5">
@@ -69,28 +82,14 @@ export function InsightsPanel({ summary }: { summary: OccurrenceSummary }) {
       <article className="surface-card p-5">
         <div className="flex items-center gap-3">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent-soft text-accent">
-            <BarChart3 className="h-4 w-4" aria-hidden="true" />
+            <TrendingUp className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
-            <h3 className="font-bold">Situação</h3>
-            <p className="text-xs text-muted">Abertas, em análise e resolvidas</p>
+            <h3 className="font-bold">Evolução mensal</h3>
+            <p className="text-xs text-muted">Até seis meses no recorte</p>
           </div>
         </div>
-        <ul className="mt-4 space-y-2.5">
-          {summary.byStatus.map((item) => (
-            <li key={item.value} className="flex items-center justify-between gap-3 text-sm">
-              <span className="flex items-center gap-2">
-                <span
-                  className="h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: item.color }}
-                  aria-hidden="true"
-                />
-                {item.label}
-              </span>
-              <strong className="font-data">{item.count}</strong>
-            </li>
-          ))}
-        </ul>
+        <Bars items={summary.byMonth} emptyLabel="Sem dados mensais neste recorte." />
       </article>
     </aside>
   );

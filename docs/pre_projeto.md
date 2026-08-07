@@ -9,7 +9,7 @@
 
 | Nome                     | GitHub                                          | Responsabilidades                                                        |
 | ------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------ |
-| João Pedro Budal Arins   | [jjarins](https://github.com/jjarins)           | Fullstack — banco de dados, backend (Flask), frontend (HTML/CSS/JS), documentação |
+| João Pedro Budal Arins   | [jjarins](https://github.com/jjarins)           | Fullstack — banco de dados, API, interface web, testes e documentação |
 
 ---
 

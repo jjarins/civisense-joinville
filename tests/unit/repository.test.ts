@@ -9,6 +9,7 @@ const databasePath = resolve(process.cwd(), "data", "civisense.test.db");
 const defaultFilters: OccurrenceFilters = {
   search: "",
   neighborhood: "all",
+  kind: "all",
   category: "all",
   severity: "all",
   status: "all",
@@ -61,6 +62,18 @@ describe("repositório de ocorrências", () => {
     expect(result.occurrences).toHaveLength(2);
     expect(result.occurrences.every((item) => item.category === "flooding")).toBe(true);
     expect(result.occurrences.every((item) => item.status === "resolved")).toBe(true);
+  });
+
+  it("diferencia ocorrências urbanas, climáticas e mistas", () => {
+    const climatic = repository.listOccurrences({
+      ...defaultFilters,
+      kind: "climatic",
+    });
+
+    expect(climatic.occurrences.length).toBeGreaterThan(0);
+    expect(climatic.occurrences.every((item) => item.kind === "climatic")).toBe(true);
+    expect(climatic.summary.byKind.find((item) => item.value === "urban")?.count).toBe(0);
+    expect(climatic.summary.byMonth.length).toBeGreaterThan(0);
   });
 
   it("persiste um novo registro e cria o primeiro evento do histórico", () => {

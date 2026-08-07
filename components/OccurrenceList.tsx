@@ -1,7 +1,7 @@
 import { ArrowRight, CalendarDays, MapPin, SearchX } from "lucide-react";
 
 import { CategoryIcon } from "@/components/CategoryIcon";
-import { SeverityBadge, StatusBadge } from "@/components/OccurrenceBadges";
+import { KindBadge, SeverityBadge, StatusBadge } from "@/components/OccurrenceBadges";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { formatDateTime, getCategoryMeta } from "@/lib/format";
@@ -89,6 +89,7 @@ export function OccurrenceList({
                   </p>
 
                   <div className="mt-5 flex flex-wrap gap-2">
+                    <KindBadge kind={occurrence.kind} />
                     <SeverityBadge severity={occurrence.severity} />
                   </div>
 

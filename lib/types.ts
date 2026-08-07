@@ -1,10 +1,12 @@
 import type {
   OCCURRENCE_CATEGORIES,
+  OCCURRENCE_KINDS,
   OCCURRENCE_STATUSES,
   SEVERITY_LEVELS,
 } from "@/lib/constants";
 
 export type OccurrenceCategory = (typeof OCCURRENCE_CATEGORIES)[number]["value"];
+export type OccurrenceKind = (typeof OCCURRENCE_KINDS)[number]["value"];
 export type Severity = (typeof SEVERITY_LEVELS)[number]["value"];
 export type OccurrenceStatus = (typeof OCCURRENCE_STATUSES)[number]["value"];
 
@@ -13,6 +15,7 @@ export interface Occurrence {
   title: string;
   description: string;
   category: OccurrenceCategory;
+  kind: OccurrenceKind;
   severity: Severity;
   status: OccurrenceStatus;
   neighborhood: string;
@@ -41,6 +44,7 @@ export interface OccurrenceDetail extends Occurrence {
 export interface OccurrenceFilters {
   search: string;
   neighborhood: string;
+  kind: OccurrenceKind | "all";
   category: OccurrenceCategory | "all";
   severity: Severity | "all";
   status: OccurrenceStatus | "all";
@@ -63,6 +67,8 @@ export interface OccurrenceSummary {
   critical: number;
   demo: number;
   byCategory: CountByLabel[];
+  byKind: CountByLabel[];
+  byMonth: CountByLabel[];
   byNeighborhood: CountByLabel[];
   bySeverity: CountByLabel[];
   byStatus: CountByLabel[];

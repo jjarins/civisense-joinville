@@ -22,8 +22,10 @@ import type { OccurrenceDetail, OccurrenceListPayload } from "@/lib/types";
 
 export function CiviSenseApp({
   initialData,
+  isEphemeralPreview,
 }: {
   initialData: OccurrenceListPayload;
+  isEphemeralPreview: boolean;
 }) {
   const {
     data,
@@ -91,6 +93,12 @@ export function CiviSenseApp({
                 <strong>Ambiente demonstrativo:</strong> os registros iniciais
                 são cenários fictícios, sinalizados individualmente. A
                 plataforma não representa estatísticas oficiais.
+                {isEphemeralPreview ? (
+                  <span>
+                    {" "}Neste preview da Vercel, novos cadastros são temporários e podem
+                    ser reiniciados.
+                  </span>
+                ) : null}
               </p>
             </div>
           </div>
@@ -111,7 +119,7 @@ export function CiviSenseApp({
                   id="map-section-title"
                   className="mt-2 text-2xl font-bold tracking-tight md:text-3xl"
                 >
-                  Cruze local, categoria, gravidade e período
+                  Cruze tipo, local, categoria e período
                 </h2>
                 <p className="mt-3 text-muted">
                   Combine os filtros para entender o recorte e selecione

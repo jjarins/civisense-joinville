@@ -11,6 +11,7 @@ export default function HomePage() {
 
   return (
     <CiviSenseApp
+      isEphemeralPreview={process.env.VERCEL_ENV === "preview"}
       initialData={{
         ...initial,
         generatedAt: new Date().toISOString(),

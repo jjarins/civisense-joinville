@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import {
   OCCURRENCE_CATEGORIES,
+  OCCURRENCE_KINDS,
   OCCURRENCE_STATUSES,
   SEVERITY_LEVELS,
 } from "@/lib/constants";
@@ -42,11 +43,13 @@ interface HistoryRow {
 }
 
 function mapOccurrence(row: OccurrenceRow): Occurrence {
+  const kind = OCCURRENCE_CATEGORIES.find((item) => item.value === row.category)?.kind ?? "mixed";
   return {
     id: row.id,
     title: row.title,
     description: row.description,
     category: row.category,
+    kind,
     severity: row.severity,
     status: row.status,
     neighborhood: row.neighborhood,
@@ -88,6 +91,10 @@ function buildSummary(occurrences: readonly Occurrence[]): OccurrenceSummary {
     OCCURRENCE_CATEGORIES.map((item) => item.value),
     (occurrence) => occurrence.category,
   );
+  const kindCounts = countBy(
+    OCCURRENCE_KINDS.map((item) => item.value),
+    (occurrence) => occurrence.kind,
+  );
   const severityCounts = countBy(
     SEVERITY_LEVELS.map((item) => item.value),
     (occurrence) => occurrence.severity,
@@ -97,12 +104,15 @@ function buildSummary(occurrences: readonly Occurrence[]): OccurrenceSummary {
     (occurrence) => occurrence.status,
   );
   const neighborhoodCounts = new Map<string, number>();
+  const monthCounts = new Map<string, number>();
 
   for (const occurrence of occurrences) {
     neighborhoodCounts.set(
       occurrence.neighborhood,
       (neighborhoodCounts.get(occurrence.neighborhood) ?? 0) + 1,
     );
+    const month = occurrence.happenedAt.slice(0, 7);
+    monthCounts.set(month, (monthCounts.get(month) ?? 0) + 1);
   }
 
   return {
@@ -118,6 +128,25 @@ function buildSummary(occurrences: readonly Occurrence[]): OccurrenceSummary {
       count: categoryCounts.get(item.value) ?? 0,
       color: item.color,
     })).filter((item) => item.count > 0),
+    byKind: OCCURRENCE_KINDS.map((item) => ({
+      value: item.value,
+      label: item.pluralLabel,
+      count: kindCounts.get(item.value) ?? 0,
+      color: item.color,
+    })),
+    byMonth: [...monthCounts.entries()]
+      .sort(([left], [right]) => left.localeCompare(right))
+      .slice(-6)
+      .map(([value, count]) => ({
+        value,
+        label: new Intl.DateTimeFormat("pt-BR", {
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC",
+        }).format(new Date(`${value}-01T12:00:00.000Z`)),
+        count,
+        color: "#0369a1",
+      })),
     byNeighborhood: [...neighborhoodCounts.entries()]
       .map(([label, count]) => ({ value: label, label, count }))
       .sort((left, right) => right.count - left.count || left.label.localeCompare(right.label, "pt-BR")),
@@ -156,6 +185,14 @@ export function listOccurrences(filters: OccurrenceFilters): {
   if (filters.neighborhood !== "all") {
     where.push("neighborhood = @neighborhood");
     parameters.neighborhood = filters.neighborhood;
+  }
+  if (filters.kind !== "all") {
+    const categories = OCCURRENCE_CATEGORIES.filter((item) => item.kind === filters.kind);
+    const placeholders = categories.map((_, index) => `@kindCategory${index}`);
+    where.push(`category IN (${placeholders.join(", ")})`);
+    categories.forEach((item, index) => {
+      parameters[`kindCategory${index}`] = item.value;
+    });
   }
   if (filters.category !== "all") {
     where.push("category = @category");

@@ -1,4 +1,5 @@
 import { checkDatabaseHealth } from "@/lib/repository";
+import { getDatabaseMode } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -10,6 +11,7 @@ export async function GET(): Promise<Response> {
       {
         status: healthy ? "healthy" : "unhealthy",
         service: "civisense-joinville",
+        persistence: getDatabaseMode(),
         timestamp: new Date().toISOString(),
       },
       {

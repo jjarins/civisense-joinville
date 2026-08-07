@@ -1,5 +1,6 @@
 import Database from "better-sqlite3";
 import { existsSync, mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, isAbsolute, resolve } from "node:path";
 
 import { SEED_OCCURRENCES } from "@/lib/seed-data";
@@ -11,6 +12,9 @@ const globalForDatabase = globalThis as unknown as {
 function resolveDatabasePath(): string {
   const configuredPath = process.env.CIVISENSE_DATABASE_PATH?.trim();
   if (!configuredPath) {
+    if (process.env.VERCEL === "1") {
+      return resolve(tmpdir(), "civisense.db");
+    }
     return resolve(process.cwd(), "data", "civisense.db");
   }
 
@@ -145,6 +149,12 @@ export function getDatabase(): Database.Database {
 
 export function getDatabasePath(): string {
   return resolveDatabasePath();
+}
+
+export function getDatabaseMode(): "persistent" | "ephemeral" {
+  return process.env.VERCEL === "1" && dirname(resolveDatabasePath()) === resolve(tmpdir())
+    ? "ephemeral"
+    : "persistent";
 }
 
 export function closeDatabase(): void {

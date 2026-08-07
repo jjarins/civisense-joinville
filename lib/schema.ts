@@ -4,6 +4,7 @@ import {
   CATEGORY_VALUES,
   JOINVILLE_BOUNDS,
   JOINVILLE_NEIGHBORHOODS,
+  KIND_VALUES,
   SEVERITY_VALUES,
   STATUS_VALUES,
 } from "@/lib/constants";
@@ -104,6 +105,7 @@ export const occurrenceFiltersSchema = z
     neighborhood: z
       .union([z.literal("all"), z.enum(JOINVILLE_NEIGHBORHOODS)])
       .catch("all"),
+    kind: z.union([z.literal("all"), z.enum(KIND_VALUES)]).catch("all"),
     category: z.union([z.literal("all"), z.enum(CATEGORY_VALUES)]).catch("all"),
     severity: z.union([z.literal("all"), z.enum(SEVERITY_VALUES)]).catch("all"),
     status: z.union([z.literal("all"), z.enum(STATUS_VALUES)]).catch("all"),

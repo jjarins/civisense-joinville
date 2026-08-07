@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import L from "leaflet";
 import {
+  GeoJSON,
   MapContainer,
   Marker,
   TileLayer,
@@ -10,6 +11,7 @@ import {
   ZoomControl,
   useMap,
 } from "react-leaflet";
+import type { GeoJsonObject } from "geojson";
 
 import { JOINVILLE_CENTER } from "@/lib/constants";
 import { getCategoryMeta } from "@/lib/format";
@@ -71,48 +73,106 @@ function MapViewport({ occurrences, selectedId }: { occurrences: Occurrence[]; s
 interface OccurrenceMapProps {
   occurrences: Occurrence[];
   selectedId: string | null;
+  showBoundaries: boolean;
   onSelect: (id: string) => void;
 }
 
-export default function OccurrenceMap({ occurrences, selectedId, onSelect }: OccurrenceMapProps) {
+type BoundaryState = "idle" | "loading" | "ready" | "error";
+
+export default function OccurrenceMap({
+  occurrences,
+  selectedId,
+  showBoundaries,
+  onSelect,
+}: OccurrenceMapProps) {
+  const [boundaries, setBoundaries] = useState<GeoJsonObject | null>(null);
+  const [boundaryState, setBoundaryState] = useState<BoundaryState>("idle");
   const icons = useMemo(
     () => new Map(occurrences.map((item) => [item.id, createMarkerIcon(item, item.id === selectedId)])),
     [occurrences, selectedId],
   );
 
+  useEffect(() => {
+    if (!showBoundaries || boundaries) return;
+
+    const controller = new AbortController();
+    setBoundaryState("loading");
+    void fetch("/api/neighborhoods", {
+      signal: controller.signal,
+      headers: { Accept: "application/geo+json, application/json" },
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Limites indisponíveis.");
+        const data = (await response.json()) as GeoJsonObject;
+        setBoundaries(data);
+        setBoundaryState("ready");
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setBoundaryState("error");
+      });
+
+    return () => controller.abort();
+  }, [boundaries, showBoundaries]);
+
   return (
-    <MapContainer
-      center={[JOINVILLE_CENTER.latitude, JOINVILLE_CENTER.longitude]}
-      zoom={12}
-      zoomControl={false}
-      scrollWheelZoom
-      className="h-[32rem] w-full lg:h-[38rem]"
-      aria-label="Mapa interativo das ocorrências filtradas em Joinville"
-    >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      <ZoomControl position="bottomright" />
-      <MapViewport occurrences={occurrences} selectedId={selectedId} />
-      {occurrences.map((occurrence) => (
-        <Marker
-          key={occurrence.id}
-          position={[occurrence.latitude, occurrence.longitude]}
-          icon={icons.get(occurrence.id) ?? createMarkerIcon(occurrence, false)}
-          keyboard
-          riseOnHover
-          title={`${getCategoryMeta(occurrence.category).label}: ${occurrence.title}`}
-          alt={`Ocorrência de ${getCategoryMeta(occurrence.category).label} no bairro ${occurrence.neighborhood}`}
-          eventHandlers={{ click: () => onSelect(occurrence.id) }}
-        >
-          <Tooltip direction="top" opacity={0.96}>
-            <strong>{occurrence.title}</strong>
-            <br />
-            {occurrence.neighborhood}
-          </Tooltip>
-        </Marker>
-      ))}
-    </MapContainer>
+    <div className="relative">
+      <MapContainer
+        center={[JOINVILLE_CENTER.latitude, JOINVILLE_CENTER.longitude]}
+        zoom={12}
+        zoomControl={false}
+        scrollWheelZoom
+        className="h-[32rem] w-full lg:h-[42rem]"
+        aria-label="Mapa interativo das ocorrências filtradas em Joinville"
+      >
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+        {showBoundaries && boundaries ? (
+          <GeoJSON
+            data={boundaries}
+            interactive={false}
+            style={{
+              color: "#075985",
+              fillColor: "#38bdf8",
+              fillOpacity: 0.035,
+              opacity: 0.58,
+              weight: 1.2,
+            }}
+          />
+        ) : null}
+        <ZoomControl position="bottomright" />
+        <MapViewport occurrences={occurrences} selectedId={selectedId} />
+        {occurrences.map((occurrence) => (
+          <Marker
+            key={occurrence.id}
+            position={[occurrence.latitude, occurrence.longitude]}
+            icon={icons.get(occurrence.id) ?? createMarkerIcon(occurrence, false)}
+            keyboard
+            riseOnHover
+            title={`${getCategoryMeta(occurrence.category).label}: ${occurrence.title}`}
+            alt={`Ocorrência de ${getCategoryMeta(occurrence.category).label} no bairro ${occurrence.neighborhood}`}
+            eventHandlers={{ click: () => onSelect(occurrence.id) }}
+          >
+            <Tooltip direction="top" opacity={0.96}>
+              <strong>{occurrence.title}</strong>
+              <br />
+              {occurrence.neighborhood}
+            </Tooltip>
+          </Marker>
+        ))}
+      </MapContainer>
+      {showBoundaries && boundaryState === "loading" ? (
+        <p className="absolute left-3 top-3 z-[20] rounded-lg bg-surface/95 px-3 py-2 text-xs font-semibold text-muted shadow-card" role="status">
+          Carregando limites oficiais…
+        </p>
+      ) : null}
+      {showBoundaries && boundaryState === "error" ? (
+        <p className="absolute left-3 top-3 z-[20] max-w-64 rounded-lg bg-surface/95 px-3 py-2 text-xs font-semibold text-warning shadow-card" role="status">
+          Limites oficiais indisponíveis. As ocorrências continuam acessíveis.
+        </p>
+      ) : null}
+    </div>
   );
 }

@@ -67,6 +67,7 @@ describe("occurrenceFiltersSchema", () => {
   it("normaliza filtros desconhecidos para padrões seguros", () => {
     const result = occurrenceFiltersSchema.parse({
       category: "desconhecida",
+      kind: "desconhecido",
       severity: "desconhecida",
       status: "desconhecido",
       neighborhood: "Bairro inexistente",
@@ -74,6 +75,7 @@ describe("occurrenceFiltersSchema", () => {
 
     expect(result).toMatchObject({
       category: "all",
+      kind: "all",
       severity: "all",
       status: "all",
       neighborhood: "all",

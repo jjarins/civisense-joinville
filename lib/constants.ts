@@ -1,11 +1,35 @@
+export const OCCURRENCE_KINDS = [
+  {
+    value: "urban",
+    label: "Urbana",
+    pluralLabel: "Urbanas",
+    description: "Infraestrutura, mobilidade e serviços urbanos",
+    color: "#0369a1",
+  },
+  {
+    value: "climatic",
+    label: "Climática",
+    pluralLabel: "Climáticas",
+    description: "Chuva, alagamento e movimentos de solo",
+    color: "#0f766e",
+  },
+  {
+    value: "mixed",
+    label: "Mista",
+    pluralLabel: "Mistas",
+    description: "Impactos ambientais com reflexo na infraestrutura",
+    color: "#7c3aed",
+  },
+] as const;
+
 export const OCCURRENCE_CATEGORIES = [
-  { value: "flooding", label: "Alagamento", shortLabel: "Alagamento", color: "#0c66e4" },
-  { value: "pothole", label: "Buraco na via", shortLabel: "Buraco", color: "#b45309" },
-  { value: "fallen_tree", label: "Árvore caída", shortLabel: "Árvore", color: "#15803d" },
-  { value: "lighting", label: "Iluminação pública", shortLabel: "Iluminação", color: "#7c3aed" },
-  { value: "road_block", label: "Via interditada", shortLabel: "Interdição", color: "#be123c" },
-  { value: "landslide", label: "Deslizamento", shortLabel: "Deslizamento", color: "#9a3412" },
-  { value: "other", label: "Outro", shortLabel: "Outro", color: "#475569" },
+  { value: "flooding", label: "Alagamento", shortLabel: "Alagamento", kind: "climatic", color: "#0c66e4" },
+  { value: "pothole", label: "Buraco na via", shortLabel: "Buraco", kind: "urban", color: "#b45309" },
+  { value: "fallen_tree", label: "Árvore caída", shortLabel: "Árvore", kind: "mixed", color: "#15803d" },
+  { value: "lighting", label: "Iluminação pública", shortLabel: "Iluminação", kind: "urban", color: "#7c3aed" },
+  { value: "road_block", label: "Via interditada", shortLabel: "Interdição", kind: "urban", color: "#be123c" },
+  { value: "landslide", label: "Deslizamento", shortLabel: "Deslizamento", kind: "climatic", color: "#9a3412" },
+  { value: "other", label: "Outro", shortLabel: "Outro", kind: "mixed", color: "#475569" },
 ] as const;
 
 export const SEVERITY_LEVELS = [
@@ -84,6 +108,11 @@ export const CATEGORY_VALUES = OCCURRENCE_CATEGORIES.map((item) => item.value) a
   ...(typeof OCCURRENCE_CATEGORIES)[number]["value"][],
 ];
 
+export const KIND_VALUES = OCCURRENCE_KINDS.map((item) => item.value) as [
+  (typeof OCCURRENCE_KINDS)[number]["value"],
+  ...(typeof OCCURRENCE_KINDS)[number]["value"][],
+];
+
 export const SEVERITY_VALUES = SEVERITY_LEVELS.map((item) => item.value) as [
   (typeof SEVERITY_LEVELS)[number]["value"],
   ...(typeof SEVERITY_LEVELS)[number]["value"][],
@@ -97,6 +126,7 @@ export const STATUS_VALUES = OCCURRENCE_STATUSES.map((item) => item.value) as [
 export const DEFAULT_FILTERS = {
   search: "",
   neighborhood: "all",
+  kind: "all",
   category: "all",
   severity: "all",
   status: "all",

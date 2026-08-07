@@ -7,6 +7,7 @@ import "leaflet/dist/leaflet.css";
 import "./globals.css";
 
 import { AppProviders } from "@/providers/AppProviders";
+import { getSiteUrl } from "@/lib/site-url";
 
 const firaSans = Fira_Sans({
   subsets: ["latin"],
@@ -21,14 +22,6 @@ const firaCode = Fira_Code({
   variable: "--font-fira-code",
   display: "swap",
 });
-
-function getSiteUrl(): URL {
-  try {
-    return new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000");
-  } catch {
-    return new URL("http://localhost:3000");
-  }
-}
 
 const siteUrl = getSiteUrl();
 
