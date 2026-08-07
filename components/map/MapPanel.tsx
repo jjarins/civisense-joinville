@@ -23,7 +23,7 @@ export function MapPanel({ occurrences, selectedId, onSelect }: MapPanelProps) {
   const [showBoundaries, setShowBoundaries] = useState(true);
 
   return (
-    <div className="surface-card overflow-hidden" data-lenis-prevent>
+    <div className="isolate overflow-hidden rounded-md border border-border bg-surface" data-lenis-prevent>
       <div className="flex flex-col gap-3 border-b border-border px-4 py-4 md:px-6">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
@@ -33,7 +33,7 @@ export function MapPanel({ occurrences, selectedId, onSelect }: MapPanelProps) {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-semibold text-primary transition-colors hover:border-accent">
+            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-xs font-semibold text-primary transition-colors hover:border-accent">
               <input
                 type="checkbox"
                 checked={showBoundaries}
@@ -42,7 +42,7 @@ export function MapPanel({ occurrences, selectedId, onSelect }: MapPanelProps) {
               />
               Limites oficiais
             </label>
-            <span className="font-data rounded-lg bg-surface-muted px-2.5 py-1.5 text-xs font-semibold text-muted">
+            <span className="font-data border-l border-border px-2.5 py-1.5 text-xs font-semibold text-muted">
               JOINVILLE · SC
             </span>
           </div>

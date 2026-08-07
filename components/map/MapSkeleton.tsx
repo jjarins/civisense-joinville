@@ -1,7 +1,7 @@
 export function MapSkeleton({ compact = false }: { compact?: boolean }) {
   return (
     <div
-      className={`skeleton grid w-full place-items-center rounded-2xl ${compact ? "h-72" : "h-[32rem]"}`}
+      className={`skeleton grid w-full place-items-center rounded-md ${compact ? "h-72" : "h-[32rem]"}`}
       aria-busy="true"
       aria-live="polite"
     >

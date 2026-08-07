@@ -144,7 +144,7 @@ export function CiviSenseApp({
 
               {error ? (
                 <div
-                  className="mt-4 flex flex-col gap-4 rounded-2xl border border-danger/30 bg-danger/10 p-4 text-danger sm:flex-row sm:items-center sm:justify-between"
+                  className="mt-4 flex flex-col gap-4 rounded-md border border-danger/30 bg-danger/10 p-4 text-danger sm:flex-row sm:items-center sm:justify-between"
                   role="alert"
                 >
                   <div className="flex items-start gap-3">

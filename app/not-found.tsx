@@ -13,7 +13,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold text-white transition-colors hover:bg-accent-strong"
+          className="mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent px-5 py-3 font-semibold text-white transition-colors hover:bg-accent-strong"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Voltar ao painel

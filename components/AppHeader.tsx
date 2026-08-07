@@ -36,11 +36,11 @@ export function AppHeader({ onRegister }: AppHeaderProps) {
     <>
       <a
         href="#conteudo"
-        className="fixed left-4 top-3 z-toast -translate-y-24 rounded-xl bg-primary px-4 py-2 font-semibold text-surface transition-transform focus:translate-y-0"
+        className="fixed left-4 top-3 z-toast -translate-y-24 rounded-md bg-primary px-4 py-2 font-semibold text-surface transition-transform focus:translate-y-0"
       >
         Pular para o conteúdo
       </a>
-      <header className="sticky top-0 z-header border-b border-border/80 bg-canvas/92 backdrop-blur-xl">
+      <header className="isolate sticky top-0 z-header border-b border-border bg-canvas">
         <div className="app-container flex min-h-20 items-center justify-between gap-4">
           <a href="#topo" aria-label="CiviSense Joinville — início" onClick={closeMenu}>
             <LogoMark />
@@ -51,7 +51,7 @@ export function AppHeader({ onRegister }: AppHeaderProps) {
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:bg-surface-muted hover:text-primary"
+                className="border-b-2 border-transparent px-2 py-2 text-sm font-semibold text-muted transition-colors hover:border-accent hover:text-primary"
               >
                 {item.label}
               </a>
@@ -61,7 +61,7 @@ export function AppHeader({ onRegister }: AppHeaderProps) {
           <div className="flex items-center gap-1.5">
             <a
               href="tel:199"
-              className="hidden min-h-11 items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-danger transition-colors hover:bg-danger/10 sm:inline-flex"
+              className="hidden min-h-11 items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold text-danger transition-colors hover:bg-danger/10 sm:inline-flex"
               aria-label="Ligar para a Defesa Civil no número 199"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
@@ -91,14 +91,14 @@ export function AppHeader({ onRegister }: AppHeaderProps) {
         </div>
 
         {menuOpen ? (
-          <nav id="menu-mobile" className="app-container pb-4 lg:hidden" aria-label="Navegação mobile">
-            <div className="surface-card grid gap-1 p-3">
+          <nav id="menu-mobile" className="border-t border-border bg-canvas lg:hidden" aria-label="Navegação mobile">
+            <div className="app-container grid py-2">
               {navigation.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={closeMenu}
-                  className="rounded-lg px-4 py-3 font-semibold text-primary transition-colors hover:bg-surface-muted"
+                  className="border-b border-border px-1 py-3 font-semibold text-primary transition-colors hover:text-accent"
                 >
                   {item.label}
                 </a>
@@ -106,7 +106,7 @@ export function AppHeader({ onRegister }: AppHeaderProps) {
               <a
                 href="tel:199"
                 onClick={closeMenu}
-                className="flex min-h-11 items-center gap-2 rounded-lg px-4 py-3 font-semibold text-danger transition-colors hover:bg-danger/10"
+                className="flex min-h-11 items-center gap-2 border-b border-border px-1 py-3 font-semibold text-danger transition-colors hover:text-critical"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 Defesa Civil — 199

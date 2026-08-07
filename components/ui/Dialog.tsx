@@ -138,7 +138,7 @@ export function Dialog({
         aria-describedby={descriptionId}
         tabIndex={-1}
         className={cn(
-          "max-h-[96dvh] w-full overflow-y-auto rounded-t-3xl border border-border bg-surface shadow-raised md:max-h-[90dvh] md:max-w-3xl md:rounded-3xl",
+          "max-h-[96dvh] w-full overflow-y-auto rounded-t-lg border border-border bg-surface shadow-raised md:max-h-[90dvh] md:max-w-3xl md:rounded-lg",
           className,
         )}
       >

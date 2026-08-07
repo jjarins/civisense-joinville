@@ -1,12 +1,12 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { ArrowDown, Map, Plus } from "lucide-react";
+import { ArrowDown, FileDown, Map, Plus } from "lucide-react";
 import { gsap } from "gsap";
 
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { HeroCitySignal } from "@/components/HeroCitySignal";
+import { JOINVILLE_NEIGHBORHOODS, OCCURRENCE_CATEGORIES } from "@/lib/constants";
 
 interface HeroSummaryProps {
   onRegister: () => void;
@@ -38,10 +38,10 @@ export function HeroSummary({ onRegister, onExplore }: HeroSummaryProps) {
     <section
       id="topo"
       ref={sectionRef}
-      className="hero-grid hero-glow relative border-b border-border py-16 md:py-24 lg:py-28"
+      className="relative border-b border-border py-16 md:py-24 lg:py-28"
       aria-labelledby="hero-title"
     >
-      <div className="app-container relative grid items-center gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(21rem,0.65fr)] xl:gap-16">
+      <div className="app-container relative grid items-end gap-12 lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.55fr)] xl:gap-24">
         <div className="max-w-4xl">
           <div data-hero-item>
             <Badge tone="info">Plataforma cívica independente</Badge>
@@ -49,7 +49,7 @@ export function HeroSummary({ onRegister, onExplore }: HeroSummaryProps) {
           <h1
             id="hero-title"
             data-hero-item
-            className="mt-6 max-w-4xl text-[clamp(2.6rem,5.6vw,5.8rem)] font-bold leading-[0.94] tracking-[-0.055em] text-[var(--hero-ink)]"
+            className="mt-6 max-w-4xl font-display text-[clamp(3rem,6vw,6.5rem)] font-medium leading-[0.91] tracking-[-0.045em] text-primary"
           >
             Joinville, vista por quem vive a cidade.
           </h1>
@@ -77,7 +77,27 @@ export function HeroSummary({ onRegister, onExplore }: HeroSummaryProps) {
             Ver situação demonstrativa
           </button>
         </div>
-        <HeroCitySignal />
+        <aside data-hero-item className="border-t-2 border-primary lg:mb-1" aria-label="Recursos do projeto">
+          <p className="font-data py-4 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-accent">
+            Recorte demonstrativo
+          </p>
+          <dl>
+            <div className="grid grid-cols-[5rem_1fr] items-baseline gap-4 border-t border-border py-4">
+              <dd className="font-data text-3xl font-bold">{JOINVILLE_NEIGHBORHOODS.length}</dd>
+              <dt className="text-sm text-muted">bairros de referência</dt>
+            </div>
+            <div className="grid grid-cols-[5rem_1fr] items-baseline gap-4 border-t border-border py-4">
+              <dd className="font-data text-3xl font-bold">{OCCURRENCE_CATEGORIES.length}</dd>
+              <dt className="text-sm text-muted">categorias urbanas e climáticas</dt>
+            </div>
+            <div className="grid grid-cols-[5rem_1fr] items-center gap-4 border-y border-border py-4">
+              <dd className="font-data text-base font-bold">HTML</dd>
+              <dt className="flex items-center gap-2 text-sm text-muted">
+                <FileDown className="h-4 w-4 text-accent" aria-hidden="true" /> relatório offline
+              </dt>
+            </div>
+          </dl>
+        </aside>
       </div>
     </section>
   );

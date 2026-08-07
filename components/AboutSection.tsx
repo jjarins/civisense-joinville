@@ -40,7 +40,7 @@ export function AboutSection() {
                 href="https://www.joinville.sc.gov.br/servicos/acessar-sistema-de-informacoes-municipais-georreferenciadas-simgeo/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-accent hover:text-accent"
               >
                 Referência territorial SIMGeo
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -49,7 +49,7 @@ export function AboutSection() {
                 href="https://github.com/jjarins/civisense-joinville"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-accent hover:text-accent"
               >
                 Código-fonte
                 <Code2 className="h-4 w-4" aria-hidden="true" />
@@ -57,16 +57,19 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-            {principles.map((principle) => {
+          <div className="border-t-2 border-primary">
+            {principles.map((principle, index) => {
               const Icon = principle.icon;
               return (
-                <article key={principle.title} className="surface-card p-5">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                <article key={principle.title} className="grid gap-4 border-b border-border py-6 sm:grid-cols-[3rem_1fr]">
+                  <span className="font-data flex items-center gap-2 text-sm font-bold text-accent">
+                    0{index + 1}
+                    <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-5 font-bold leading-snug">{principle.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{principle.text}</p>
+                  <div>
+                    <h3 className="font-bold leading-snug">{principle.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{principle.text}</p>
+                  </div>
                 </article>
               );
             })}

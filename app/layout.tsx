@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fira_Code, Fira_Sans } from "next/font/google";
+import { Fira_Code, Libre_Bodoni, Public_Sans } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
 
@@ -9,10 +9,17 @@ import "./globals.css";
 import { AppProviders } from "@/providers/AppProviders";
 import { getSiteUrl } from "@/lib/site-url";
 
-const firaSans = Fira_Sans({
+const publicSans = Public_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-fira-sans",
+  variable: "--font-public-sans",
+  display: "swap",
+});
+
+const libreBodoni = Libre_Bodoni({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-libre-bodoni",
   display: "swap",
 });
 
@@ -119,7 +126,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html
       lang="pt-BR"
-      className={`${firaSans.variable} ${firaCode.variable}`}
+      className={`${publicSans.variable} ${libreBodoni.variable} ${firaCode.variable}`}
       suppressHydrationWarning
     >
       <body>

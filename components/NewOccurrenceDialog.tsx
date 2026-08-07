@@ -363,7 +363,7 @@ export function NewOccurrenceDialog({
         </div>
 
         {submitError ? (
-          <div className="mx-5 mb-5 rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm text-danger md:mx-8" role="alert">
+          <div className="mx-5 mb-5 rounded-md border border-danger/30 bg-danger/10 p-4 text-sm text-danger md:mx-8" role="alert">
             <strong>Não foi possível enviar.</strong> {submitError}
           </div>
         ) : null}

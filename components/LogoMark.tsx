@@ -3,7 +3,7 @@ import { MapPin } from "lucide-react";
 export function LogoMark({ compact = false }: { compact?: boolean }) {
   return (
     <span className="inline-flex items-center gap-3">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary text-surface shadow-lg shadow-primary/15">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-primary text-surface">
         <MapPin className="h-5 w-5" strokeWidth={2.25} aria-hidden="true" />
       </span>
       {!compact ? (

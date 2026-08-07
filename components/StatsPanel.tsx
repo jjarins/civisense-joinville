@@ -24,28 +24,28 @@ export function StatsPanel({ summary }: { summary: OccurrenceSummary }) {
       value: summary.total,
       detail: "ocorrências encontradas",
       icon: MapPinned,
-      tone: "bg-info/10 text-info",
+      tone: "text-info",
     },
     {
       label: "Abertas",
       value: summary.open,
       detail: "aguardando atualização",
       icon: AlertTriangle,
-      tone: "bg-danger/10 text-danger",
+      tone: "text-danger",
     },
     {
       label: "Em análise",
       value: summary.inReview,
       detail: "com acompanhamento",
       icon: Clock3,
-      tone: "bg-warning/10 text-warning",
+      tone: "text-warning",
     },
     {
       label: "Resolvidas",
       value: summary.resolved,
       detail: "encerradas no histórico",
       icon: CheckCircle2,
-      tone: "bg-success/10 text-success",
+      tone: "text-success",
     },
   ];
 
@@ -65,28 +65,29 @@ export function StatsPanel({ summary }: { summary: OccurrenceSummary }) {
         </p>
       </div>
 
-      <div className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+      <dl className="mt-8 grid grid-cols-2 border-y border-border lg:grid-cols-4">
         {metrics.map((metric) => {
           const Icon = metric.icon;
           return (
-            <article key={metric.label} className="surface-card p-4 md:p-5">
-              <div className="flex items-start justify-between gap-3">
-                <p className="text-sm font-semibold text-muted">{metric.label}</p>
-                <span className={`grid h-9 w-9 place-items-center rounded-xl ${metric.tone}`}>
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </div>
-              <p className="font-data mt-5 text-3xl font-bold tracking-tight md:text-4xl">
+            <div
+              key={metric.label}
+              className="border-b border-border px-3 py-5 odd:border-r last:border-b-0 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0"
+            >
+              <dt className="flex items-center gap-2 text-sm font-semibold text-muted">
+                <Icon className={`h-4 w-4 ${metric.tone}`} aria-hidden="true" />
+                {metric.label}
+              </dt>
+              <dd className="font-data mt-4 text-4xl font-bold tracking-tight md:text-5xl">
                 <AnimatedNumber value={metric.value} />
-              </p>
-              <p className="mt-1 text-xs text-muted md:text-sm">{metric.detail}</p>
-            </article>
+              </dd>
+              <dd className="mt-1 text-xs text-muted md:text-sm">{metric.detail}</dd>
+            </div>
           );
         })}
-      </div>
+      </dl>
 
       {summary.critical > 0 ? (
-        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-critical/30 bg-critical/10 p-4 text-sm text-critical">
+        <div className="mt-5 flex items-start gap-3 border-l-2 border-critical bg-critical/8 px-4 py-3 text-sm text-critical">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <p>
             <strong>{summary.critical} ocorrência{summary.critical === 1 ? "" : "s"} de gravidade crítica</strong>{" "}

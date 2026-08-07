@@ -34,7 +34,7 @@ export default function PickerMap({ latitude, longitude, selected, onChange }: L
   );
 
   return (
-    <div className="map-crosshair overflow-hidden rounded-2xl border border-border" data-lenis-prevent>
+    <div className="map-crosshair overflow-hidden rounded-md border border-border" data-lenis-prevent>
       <MapContainer
         center={[latitude, longitude]}
         zoom={14}

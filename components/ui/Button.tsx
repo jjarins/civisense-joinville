@@ -23,7 +23,7 @@ export function buttonClassName({
 } = {}): string {
   const variants: Record<ButtonVariant, string> = {
     primary:
-      "border-accent bg-accent text-white shadow-[0_8px_24px_rgb(3_105_161_/_0.22)] hover:border-accent-strong hover:bg-accent-strong",
+      "border-accent bg-accent text-white hover:border-accent-strong hover:bg-accent-strong",
     secondary:
       "border-border bg-surface text-primary hover:border-accent hover:bg-accent-soft",
     ghost: "border-transparent bg-transparent text-primary hover:bg-surface-muted",
@@ -37,7 +37,7 @@ export function buttonClassName({
   };
 
   return cn(
-    "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl border font-semibold transition-[background-color,border-color,color,box-shadow] duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-55",
+    "inline-flex items-center justify-center gap-2 rounded-md border font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-55",
     variants[variant],
     sizes[size],
     className,
@@ -55,11 +55,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       className={buttonClassName({ variant, size, className })}
       {...props}
     >
-      <span
-        className="absolute inset-0 translate-y-full bg-white/10 transition-transform duration-300 ease-out group-hover:translate-y-0"
-        aria-hidden="true"
-      />
-      <span className="relative z-10 inline-flex items-center justify-center gap-2">{children}</span>
+      {children}
     </button>
   );
 });

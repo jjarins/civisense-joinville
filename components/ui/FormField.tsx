@@ -45,4 +45,4 @@ export function FormField({
 }
 
 export const controlClassName =
-  "min-h-11 w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-base text-primary shadow-sm transition-[border-color,box-shadow] duration-200 placeholder:text-muted/75 hover:border-secondary/70 focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20 disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-danger aria-invalid:ring-danger/15";
+  "min-h-11 w-full rounded-md border border-border bg-surface px-3.5 py-2.5 text-base text-primary transition-[border-color,box-shadow] duration-200 placeholder:text-muted/75 hover:border-secondary/70 focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20 disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-danger aria-invalid:ring-danger/15";

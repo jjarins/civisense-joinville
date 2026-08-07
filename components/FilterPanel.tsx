@@ -37,13 +37,13 @@ export function FilterPanel({
 }: FilterPanelProps) {
   return (
     <form
-      className="surface-card p-4 md:p-6"
+      className="border-y border-border py-5 md:py-6"
       onSubmit={(event) => event.preventDefault()}
       aria-label="Filtrar ocorrências"
     >
       <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent">
+          <span className="text-accent">
             <SlidersHorizontal className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
@@ -65,7 +65,7 @@ export function FilterPanel({
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+      <div className="grid gap-x-4 gap-y-5 md:grid-cols-2 xl:grid-cols-5">
         <FormField id="filter-search" label="Buscar" className="md:col-span-2">
           <div className="relative">
             <Search

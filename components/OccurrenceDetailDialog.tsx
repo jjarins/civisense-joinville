@@ -83,13 +83,13 @@ export function OccurrenceDetailDialog({ id, open, onClose }: OccurrenceDetailDi
           <div className="space-y-4" aria-busy="true" aria-live="polite">
             <span className="sr-only">Carregando detalhes.</span>
             <div className="skeleton h-7 w-3/4 rounded-lg" />
-            <div className="skeleton h-20 rounded-xl" />
-            <div className="skeleton h-40 rounded-xl" />
+            <div className="skeleton h-20 rounded-md" />
+            <div className="skeleton h-40 rounded-md" />
           </div>
         ) : null}
 
         {error ? (
-          <div className="rounded-2xl border border-danger/30 bg-danger/10 p-5 text-danger">
+          <div className="rounded-md border border-danger/30 bg-danger/10 p-5 text-danger">
             <div className="flex items-start gap-3">
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
               <div>
@@ -120,7 +120,7 @@ export function OccurrenceDetailDialog({ id, open, onClose }: OccurrenceDetailDi
 
             <div className="mt-6 flex items-start gap-4">
               <span
-                className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-white"
+                className="grid h-12 w-12 shrink-0 place-items-center rounded-md text-white"
                 style={{ backgroundColor: getCategoryMeta(detail.category).color }}
               >
                 <CategoryIcon category={detail.category} className="h-6 w-6" />
@@ -140,7 +140,7 @@ export function OccurrenceDetailDialog({ id, open, onClose }: OccurrenceDetailDi
             </p>
 
             {detail.severity === "critical" ? (
-              <div className="mt-6 flex items-start gap-3 rounded-2xl border border-critical/30 bg-critical/10 p-4 text-sm text-critical">
+              <div className="mt-6 flex items-start gap-3 rounded-md border border-critical/30 bg-critical/10 p-4 text-sm text-critical">
                 <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
                 <p>
                   Este registro foi classificado como crítico. Em uma emergência real, acione a
@@ -150,7 +150,7 @@ export function OccurrenceDetailDialog({ id, open, onClose }: OccurrenceDetailDi
               </div>
             ) : null}
 
-            <dl className="mt-7 grid gap-4 rounded-2xl border border-border bg-surface-muted p-5 sm:grid-cols-2">
+            <dl className="mt-7 grid gap-4 rounded-md border border-border bg-surface-muted p-5 sm:grid-cols-2">
               <div>
                 <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
                   <MapPin className="h-4 w-4" aria-hidden="true" /> Local

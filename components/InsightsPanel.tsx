@@ -18,9 +18,9 @@ function Bars({ items, emptyLabel }: { items: CountByLabel[]; emptyLabel: string
               <span className="truncate font-medium">{item.label}</span>
               <span className="font-data text-xs font-semibold text-muted">{item.count}</span>
             </div>
-            <div className="h-2 rounded-full bg-surface-muted" aria-hidden="true">
+            <div className="h-1.5 bg-surface-muted" aria-hidden="true">
               <div
-                className="h-2 min-w-1 origin-left rounded-full bg-accent"
+                className="h-1.5 min-w-1 origin-left bg-accent"
                 style={{ width: `${percentage}%`, backgroundColor: item.color }}
               />
             </div>
@@ -36,10 +36,10 @@ function Bars({ items, emptyLabel }: { items: CountByLabel[]; emptyLabel: string
 
 export function InsightsPanel({ summary }: { summary: OccurrenceSummary }) {
   return (
-    <aside className="grid content-start gap-4" aria-label="Análises do recorte">
-      <article className="surface-card p-5">
+    <aside className="content-start border-t-2 border-primary" aria-label="Análises do recorte">
+      <article className="border-b border-border py-5">
         <div className="flex items-center gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent-soft text-accent">
+          <span className="text-accent">
             <Layers3 className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
@@ -47,9 +47,9 @@ export function InsightsPanel({ summary }: { summary: OccurrenceSummary }) {
             <p className="text-xs text-muted">Natureza dos registros</p>
           </div>
         </div>
-        <ul className="mt-4 grid grid-cols-3 gap-2" aria-label="Distribuição por tipo">
+        <ul className="mt-4 grid grid-cols-3 border-y border-border" aria-label="Distribuição por tipo">
           {summary.byKind.map((item) => (
-            <li key={item.value} className="rounded-xl bg-surface-muted p-2.5 text-center">
+            <li key={item.value} className="border-r border-border p-2.5 text-center last:border-r-0">
               <strong className="font-data block text-lg" style={{ color: item.color }}>
                 {item.count}
               </strong>
@@ -63,9 +63,9 @@ export function InsightsPanel({ summary }: { summary: OccurrenceSummary }) {
         </div>
       </article>
 
-      <article className="surface-card p-5">
+      <article className="border-b border-border py-5">
         <div className="flex items-center gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent-soft text-accent">
+          <span className="text-accent">
             <MapPin className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
@@ -79,9 +79,9 @@ export function InsightsPanel({ summary }: { summary: OccurrenceSummary }) {
         />
       </article>
 
-      <article className="surface-card p-5">
+      <article className="border-b border-border py-5">
         <div className="flex items-center gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent-soft text-accent">
+          <span className="text-accent">
             <TrendingUp className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
