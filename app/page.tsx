@@ -1,5 +1,6 @@
 import { CiviSenseApp } from "@/components/CiviSenseApp";
 import { DEFAULT_FILTERS } from "@/lib/constants";
+import { getDatabaseMode } from "@/lib/db";
 import { listOccurrences } from "@/lib/repository";
 import type { OccurrenceFilters } from "@/lib/types";
 
@@ -11,7 +12,7 @@ export default function HomePage() {
 
   return (
     <CiviSenseApp
-      isEphemeralPreview={process.env.VERCEL_ENV === "preview"}
+      isEphemeralDeployment={getDatabaseMode() === "ephemeral"}
       initialData={{
         ...initial,
         generatedAt: new Date().toISOString(),

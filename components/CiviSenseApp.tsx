@@ -22,10 +22,10 @@ import type { OccurrenceDetail, OccurrenceListPayload } from "@/lib/types";
 
 export function CiviSenseApp({
   initialData,
-  isEphemeralPreview,
+  isEphemeralDeployment,
 }: {
   initialData: OccurrenceListPayload;
-  isEphemeralPreview: boolean;
+  isEphemeralDeployment: boolean;
 }) {
   const {
     data,
@@ -93,9 +93,9 @@ export function CiviSenseApp({
                 <strong>Ambiente demonstrativo:</strong> os registros iniciais
                 são cenários fictícios, sinalizados individualmente. A
                 plataforma não representa estatísticas oficiais.
-                {isEphemeralPreview ? (
+                {isEphemeralDeployment ? (
                   <span>
-                    {" "}Neste preview da Vercel, novos cadastros são temporários e podem
+                    {" "}Nesta implantação da Vercel, novos cadastros são temporários e podem
                     ser reiniciados.
                   </span>
                 ) : null}
