@@ -1,2 +1,28 @@
+# Dependências e build
+node_modules/
+.next/
+out/
+
+# Ambiente local
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Banco local e arquivos gerados
+data/*.db
+data/*.db-*
+reports/
+
+# Testes
+coverage/
+playwright-report/
+test-results/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+
 # Arquivo de planejamento interno (não faz parte do entregável)
 plano-pre-projeto-civisense-jlle.md
