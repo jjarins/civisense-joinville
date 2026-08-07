@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #020617;
+  --color-primary: #0f172a;
+  --color-secondary: #334155;
+  --color-accent: #0369a1;
+  --color-accent-strong: #075985;
+  --color-accent-soft: #e0f2fe;
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-border: #cbd5e1;
+  --color-muted: #475569;
+  --color-info: #2563eb;
+  --color-success: #15803d;
+  --color-warning: #92400e;
+  --color-danger: #b91c1c;
+  --color-critical: #881337;
+  --font-display: var(--font-fira-sans), sans-serif;
+  --font-body: var(--font-fira-sans), sans-serif;
+  --font-data: var(--font-fira-code), monospace;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 12px 32px rgb(15 23 42 / 0.08);
+  --shadow-raised: 0 20px 60px rgb(15 23 42 / 0.16);
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.25rem;
+  --z-map: 10;
+  --z-header: 100;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+}
+
+:root {
+  color-scheme: light;
+  --hero-ink: #0f172a;
+  --hero-grid: rgb(15 23 42 / 0.08);
+  --overlay: rgb(2 6 23 / 0.58);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #f8fafc;
+  --color-primary: #e2e8f0;
+  --color-secondary: #cbd5e1;
+  --color-accent: #38bdf8;
+  --color-accent-strong: #7dd3fc;
+  --color-accent-soft: #082f49;
+  --color-canvas: #020617;
+  --color-surface: #0f172a;
+  --color-surface-muted: #172033;
+  --color-border: #334155;
+  --color-muted: #cbd5e1;
+  --color-info: #60a5fa;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #fb7185;
+  --color-critical: #fda4af;
+  --hero-ink: #e2e8f0;
+  --hero-grid: rgb(148 163 184 / 0.12);
+  --overlay: rgb(2 6 23 / 0.8);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.28), 0 14px 36px rgb(0 0 0 / 0.24);
+  --shadow-raised: 0 24px 72px rgb(0 0 0 / 0.44);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-canvas);
+  scroll-padding-top: 6rem;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::after {
+  position: fixed;
+  z-index: var(--z-overlay);
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  content: "";
+  opacity: 0.012;
+  pointer-events: none;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.font-data {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+
+.app-container {
+  width: min(100% - 2rem, 90rem);
+  margin-inline: auto;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(var(--hero-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
+  background-position: center;
+  background-size: 48px 48px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(circle at 15% 10%, rgb(14 165 233 / 0.2), transparent 34%),
+    radial-gradient(circle at 85% 60%, rgb(37 99 235 / 0.13), transparent 32%);
+}
+
+.surface-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.interactive-card {
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.interactive-card:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 44%, var(--color-border));
+  box-shadow: var(--shadow-raised);
+  transform: translateY(-2px);
+}
+
+.occurrence-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 24rem;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-muted) 25%,
+    color-mix(in srgb, var(--color-border) 55%, transparent) 50%,
+    var(--color-surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.leaflet-container {
+  z-index: var(--z-map);
+  min-height: 28rem;
+  border-radius: inherit;
+  background: var(--color-surface-muted);
+  font-family: var(--font-body);
+}
+
+.leaflet-control-zoom a,
+.leaflet-control-attribution {
+  color: #0f172a;
+}
+
+.leaflet-control-attribution a {
+  color: #075985;
+  text-decoration: underline;
+}
+
+.civisense-marker {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 3px solid #ffffff;
+  border-radius: 999px 999px 999px 0.25rem;
+  box-shadow: 0 5px 16px rgb(15 23 42 / 0.34);
+  color: #ffffff;
+  font-family: var(--font-data);
+  font-size: 0.7rem;
+  font-weight: 700;
+  transform: rotate(-45deg);
+}
+
+.civisense-marker > span {
+  transform: rotate(45deg);
+}
+
+.civisense-marker[data-selected="true"] {
+  box-shadow: 0 0 0 6px rgb(14 165 233 / 0.28), 0 8px 20px rgb(15 23 42 / 0.42);
+  transform: rotate(-45deg) scale(1.14);
+}
+
+.leaflet-marker-icon:focus-visible {
+  outline: 4px solid #0369a1;
+  outline-offset: 4px;
+}
+
+.map-crosshair .leaflet-container {
+  cursor: crosshair;
+}
+
+@media (min-width: 48rem) {
+  .app-container {
+    width: min(100% - 4rem, 90rem);
+  }
+}
+
+@media (min-width: 80rem) {
+  .app-container {
+    width: min(100% - 6rem, 90rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .interactive-card:hover {
+    transform: none;
+  }
+}
