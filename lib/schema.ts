@@ -12,7 +12,39 @@ const dateTimeSchema = z
   .string()
   .trim()
   .min(1, "Informe quando a ocorrência foi observada.")
-  .refine((value) => !Number.isNaN(Date.parse(value)), "Informe uma data e hora válidas.");
+  .refine(
+    (value) => !Number.isNaN(Date.parse(value)),
+    "Informe uma data e hora válidas.",
+  )
+  .refine(
+    (value) =>
+      Number.isNaN(Date.parse(value)) ||
+      Date.parse(value) <= Date.now() + 5 * 60_000,
+    "A data da ocorrência não pode estar no futuro.",
+  );
+
+function isValidIsoDate(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
+  );
+}
+
+const filterDateSchema = z
+  .string()
+  .trim()
+  .refine(
+    (value) => !value || isValidIsoDate(value),
+    "Informe uma data válida.",
+  )
+  .catch("");
 
 export const createOccurrenceSchema = z.object({
   title: z
@@ -25,8 +57,12 @@ export const createOccurrenceSchema = z.object({
     .trim()
     .min(20, "Descreva a situação em pelo menos 20 caracteres.")
     .max(1_000, "Use no máximo 1.000 caracteres na descrição."),
-  category: z.enum(CATEGORY_VALUES, { message: "Selecione uma categoria válida." }),
-  severity: z.enum(SEVERITY_VALUES, { message: "Selecione uma gravidade válida." }),
+  category: z.enum(CATEGORY_VALUES, {
+    message: "Selecione uma categoria válida.",
+  }),
+  severity: z.enum(SEVERITY_VALUES, {
+    message: "Selecione uma gravidade válida.",
+  }),
   neighborhood: z.enum(JOINVILLE_NEIGHBORHOODS, {
     message: "Selecione um bairro de Joinville.",
   }),
@@ -38,11 +74,20 @@ export const createOccurrenceSchema = z.object({
   latitude: z
     .number({ message: "Selecione a localização no mapa." })
     .min(JOINVILLE_BOUNDS.minLatitude, "A localização deve estar em Joinville.")
-    .max(JOINVILLE_BOUNDS.maxLatitude, "A localização deve estar em Joinville."),
+    .max(
+      JOINVILLE_BOUNDS.maxLatitude,
+      "A localização deve estar em Joinville.",
+    ),
   longitude: z
     .number({ message: "Selecione a localização no mapa." })
-    .min(JOINVILLE_BOUNDS.minLongitude, "A localização deve estar em Joinville.")
-    .max(JOINVILLE_BOUNDS.maxLongitude, "A localização deve estar em Joinville."),
+    .min(
+      JOINVILLE_BOUNDS.minLongitude,
+      "A localização deve estar em Joinville.",
+    )
+    .max(
+      JOINVILLE_BOUNDS.maxLongitude,
+      "A localização deve estar em Joinville.",
+    ),
   reporterName: z
     .string()
     .trim()
@@ -62,12 +107,15 @@ export const occurrenceFiltersSchema = z
     category: z.union([z.literal("all"), z.enum(CATEGORY_VALUES)]).catch("all"),
     severity: z.union([z.literal("all"), z.enum(SEVERITY_VALUES)]).catch("all"),
     status: z.union([z.literal("all"), z.enum(STATUS_VALUES)]).catch("all"),
-    startDate: z.string().trim().max(10).catch(""),
-    endDate: z.string().trim().max(10).catch(""),
+    startDate: filterDateSchema,
+    endDate: filterDateSchema,
   })
   .refine(
     ({ startDate, endDate }) => !startDate || !endDate || startDate <= endDate,
-    { message: "A data inicial deve ser anterior à data final.", path: ["endDate"] },
+    {
+      message: "A data inicial deve ser anterior à data final.",
+      path: ["endDate"],
+    },
   );
 
 export type CreateOccurrenceInput = z.infer<typeof createOccurrenceSchema>;

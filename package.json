@@ -12,12 +12,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "postbuild": "node scripts/prepare-standalone.mjs",
+    "start": "node .next/standalone/server.js",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test",
+    "audit:a11y": "node scripts/audit-a11y.mjs",
     "db:seed": "tsx scripts/seed.ts",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build"
   },

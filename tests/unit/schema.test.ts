@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { createOccurrenceSchema, occurrenceFiltersSchema } from "../../lib/schema";
+import {
+  createOccurrenceSchema,
+  occurrenceFiltersSchema,
+} from "../../lib/schema";
 
 const validOccurrence = {
   title: "Buraco próximo à ciclovia",
-  description: "O pavimento está danificado e exige atenção de quem circula de bicicleta.",
+  description:
+    "O pavimento está danificado e exige atenção de quem circula de bicicleta.",
   category: "pothole",
   severity: "moderate",
   neighborhood: "Centro",
@@ -43,6 +47,20 @@ describe("createOccurrenceSchema", () => {
     });
     expect(result.success).toBe(false);
   });
+
+  it("rejeita uma ocorrência informada no futuro", () => {
+    const result = createOccurrenceSchema.safeParse({
+      ...validOccurrence,
+      happenedAt: new Date(Date.now() + 60 * 60_000).toISOString(),
+    });
+
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.flatten().fieldErrors.happenedAt).toContain(
+        "A data da ocorrência não pode estar no futuro.",
+      );
+    }
+  });
 });
 
 describe("occurrenceFiltersSchema", () => {
@@ -68,5 +86,10 @@ describe("occurrenceFiltersSchema", () => {
       endDate: "2026-08-01",
     });
     expect(result.success).toBe(false);
+  });
+
+  it("descarta uma data de filtro impossível", () => {
+    const result = occurrenceFiltersSchema.parse({ startDate: "2026-02-31" });
+    expect(result.startDate).toBe("");
   });
 });

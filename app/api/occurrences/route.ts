@@ -1,5 +1,6 @@
 import { createOccurrence, listOccurrences } from "@/lib/repository";
 import { consumeRateLimit } from "@/lib/rate-limit";
+import { readJsonBody } from "@/lib/http";
 import { createOccurrenceSchema, occurrenceFiltersSchema } from "@/lib/schema";
 import { toRecordErrors } from "@/lib/utils";
 
@@ -42,7 +43,8 @@ export async function GET(request: Request): Promise<Response> {
       {
         error: {
           code: "DATABASE_UNAVAILABLE",
-          message: "Não foi possível carregar as ocorrências agora. Tente novamente.",
+          message:
+            "Não foi possível carregar as ocorrências agora. Tente novamente.",
         },
       },
       { status: 503, headers: { "Cache-Control": "no-store" } },
@@ -51,7 +53,10 @@ export async function GET(request: Request): Promise<Response> {
 }
 
 export async function POST(request: Request): Promise<Response> {
-  const forwardedFor = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const forwardedFor = request.headers
+    .get("x-forwarded-for")
+    ?.split(",")[0]
+    ?.trim();
   const clientKey = forwardedFor || request.headers.get("x-real-ip") || "local";
   const rateLimit = consumeRateLimit(`occurrence:${clientKey}`, {
     limit: 8,
@@ -63,7 +68,8 @@ export async function POST(request: Request): Promise<Response> {
       {
         error: {
           code: "RATE_LIMITED",
-          message: "Muitos envios em pouco tempo. Aguarde um minuto e tente novamente.",
+          message:
+            "Muitos envios em pouco tempo. Aguarde um minuto e tente novamente.",
         },
       },
       {
@@ -76,10 +82,36 @@ export async function POST(request: Request): Promise<Response> {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
+  const contentType = request.headers
+    .get("content-type")
+    ?.split(";", 1)[0]
+    ?.trim();
+  if (contentType !== "application/json") {
+    return Response.json(
+      {
+        error: {
+          code: "UNSUPPORTED_MEDIA_TYPE",
+          message: "Envie os dados no formato JSON.",
+        },
+      },
+      { status: 415, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  const bodyResult = await readJsonBody(request);
+  if (!bodyResult.ok && bodyResult.reason === "payload_too_large") {
+    return Response.json(
+      {
+        error: {
+          code: "PAYLOAD_TOO_LARGE",
+          message: "O conteúdo enviado excede o limite permitido.",
+        },
+      },
+      { status: 413, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  if (!bodyResult.ok) {
     return Response.json(
       {
         error: {
@@ -91,7 +123,7 @@ export async function POST(request: Request): Promise<Response> {
     );
   }
 
-  const parsed = createOccurrenceSchema.safeParse(body);
+  const parsed = createOccurrenceSchema.safeParse(bodyResult.value);
   if (!parsed.success) {
     return Response.json(
       {

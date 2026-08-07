@@ -1,0 +1,12 @@
+.git
+.github
+.next
+.playwright-cli
+node_modules
+coverage
+playwright-report
+test-results
+data/*.db
+data/*.db-*
+.env*
+npm-debug.log*

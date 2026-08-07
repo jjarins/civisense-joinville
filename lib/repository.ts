@@ -171,11 +171,11 @@ export function listOccurrences(filters: OccurrenceFilters): {
   }
   if (filters.startDate) {
     where.push("happened_at >= @startDate");
-    parameters.startDate = `${filters.startDate}T00:00:00.000Z`;
+    parameters.startDate = new Date(`${filters.startDate}T00:00:00-03:00`).toISOString();
   }
   if (filters.endDate) {
     where.push("happened_at <= @endDate");
-    parameters.endDate = `${filters.endDate}T23:59:59.999Z`;
+    parameters.endDate = new Date(`${filters.endDate}T23:59:59.999-03:00`).toISOString();
   }
 
   const clause = where.length > 0 ? `WHERE ${where.join(" AND ")}` : "";

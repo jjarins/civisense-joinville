@@ -18,6 +18,7 @@ reports/
 coverage/
 playwright-report/
 test-results/
+.playwright-cli/
 
 # Sistema e editores
 .DS_Store
