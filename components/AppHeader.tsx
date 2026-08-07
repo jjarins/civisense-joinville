@@ -42,7 +42,7 @@ export function AppHeader({ onRegister }: AppHeaderProps) {
       </a>
       <header className="isolate sticky top-0 z-header border-b border-border bg-canvas">
         <div className="app-container flex min-h-20 items-center justify-between gap-4">
-          <a href="#topo" aria-label="CiviSense Joinville — início" onClick={closeMenu}>
+          <a href="#topo" onClick={closeMenu}>
             <LogoMark />
           </a>
 

@@ -13,6 +13,8 @@ const config = [
       ".next/**",
       "node_modules/**",
       "coverage/**",
+      ".playwright-cli/**",
+      "output/**",
       "playwright-report/**",
       "test-results/**",
       "next-env.d.ts",

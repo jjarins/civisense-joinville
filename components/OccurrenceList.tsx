@@ -63,7 +63,6 @@ export function OccurrenceList({
                     "interactive-card group grid min-w-0 w-full gap-4 border-b border-border px-2 py-6 text-left sm:grid-cols-[3rem_minmax(0,1fr)] md:grid-cols-[3rem_minmax(0,1.15fr)_minmax(14rem,0.85fr)_auto] md:items-start md:gap-6 md:px-3",
                     selectedId === occurrence.id && "border-accent bg-accent-soft/45",
                   )}
-                  aria-label={`Ver detalhes: ${occurrence.title}, ${occurrence.neighborhood}`}
                 >
                   <span
                       className="grid h-11 w-11 shrink-0 place-items-center rounded-md text-white"

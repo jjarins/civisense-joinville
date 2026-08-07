@@ -22,7 +22,7 @@ export function HeroSummary({ onRegister, onExplore }: HeroSummaryProps) {
     }
 
     const context = gsap.context(() => {
-      gsap.from("[data-hero-item]", {
+      gsap.from("[data-hero-item]:not(#hero-title)", {
         opacity: 0,
         y: 24,
         duration: 0.62,

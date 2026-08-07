@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  htmlLimitedBots: /.*/,
   output: "standalone",
   outputFileTracingRoot: process.cwd(),
   poweredByHeader: false,
