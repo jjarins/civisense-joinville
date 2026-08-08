@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Símbolo adaptável do CiviSense Joinville</title>
+  <rect width="512" height="512" fill="#102a43"/>
+  <path d="M256 98 139 146v83c0 75 48 134 117 159 69-25 117-84 117-159v-83L256 98Z" fill="#d9efec" opacity=".18"/>
+  <path d="M186 277c35-49 65-64 140-78M213 326c25-41 55-65 113-86" fill="none" stroke="#5eead4" stroke-width="25" stroke-linecap="round"/>
+  <circle cx="205" cy="197" r="29" fill="#f8fafc"/>
+</svg>

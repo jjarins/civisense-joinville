@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block head %}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+{% endblock %}
+
+{% block content %}
+  <div data-dashboard>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Observatório cívico colaborativo</p>
+          <h1 id="hero-title">O que acontece na cidade não precisa se perder no grupo de mensagens.</h1>
+          <p class="hero-copy">Registre ocorrências, consulte o mapa de Joinville e acompanhe o histórico de cada relato em um só lugar.</p>
+          <div class="hero-actions">
+            {% if g.user %}
+              <button class="button button-primary" type="button" data-open-create>Registrar ocorrência</button>
+            {% else %}
+              <a class="button button-primary" href="{{ url_for('auth.login', next='/#mapa') }}">Entrar para registrar</a>
+            {% endif %}
+            <a class="button button-secondary" href="#mapa">Explorar o mapa</a>
+          </div>
+        </div>
+
+        <aside class="weather-panel" aria-labelledby="weather-title">
+          <div class="weather-heading">
+            <p class="eyebrow">Integração externa</p>
+            <span class="status-dot" aria-hidden="true"></span>
+          </div>
+          <h2 id="weather-title">Tempo agora em Joinville</h2>
+          <div id="weather-content" aria-live="polite" aria-busy="true">
+            <p class="skeleton-line">Consultando Open-Meteo…</p>
+          </div>
+          <small>Informação contextual; não substitui alertas oficiais.</small>
+        </aside>
+      </div>
+    </section>
+
+    <section class="notice-strip" aria-label="Aviso sobre os dados">
+      <div class="container notice-grid">
+        <strong>Ambiente demonstrativo</strong>
+        <p>Os registros iniciais são fictícios e servem para avaliar o sistema. Em uma emergência, ligue 199.</p>
+      </div>
+    </section>
+
+    <section class="section" id="visao-geral" aria-labelledby="summary-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Leitura rápida</p>
+            <h2 id="summary-title">Panorama do recorte</h2>
+          </div>
+          <p>Os indicadores respondem aos filtros aplicados no mapa.</p>
+        </div>
+        <dl class="summary-grid" id="summary-grid" aria-live="polite" aria-busy="true">
+          <div><dt>No recorte</dt><dd data-summary="total">—</dd><dd class="summary-note">ocorrências</dd></div>
+          <div><dt>Abertas</dt><dd data-summary="open">—</dd><dd class="summary-note">aguardando análise</dd></div>
+          <div><dt>Em análise</dt><dd data-summary="in_review">—</dd><dd class="summary-note">em acompanhamento</dd></div>
+          <div><dt>Resolvidas</dt><dd data-summary="resolved">—</dd><dd class="summary-note">com histórico</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="mapa" aria-labelledby="map-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Pesquisa assíncrona</p>
+            <h2 id="map-title">Cruze local, categoria e situação</h2>
+          </div>
+          <p>Os filtros consultam a API REST sem recarregar a página.</p>
+        </div>
+
+        <form class="filter-grid" id="filter-form" aria-label="Filtrar ocorrências">
+          <label class="field field-search">
+            <span>Buscar</span>
+            <input type="search" name="search" placeholder="Título, descrição ou endereço" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Bairro</span>
+            <select name="neighborhood">
+              <option value="all">Todos</option>
+              {% for item in neighborhoods %}<option value="{{ item.name }}">{{ item.name }}</option>{% endfor %}
+            </select>
+          </label>
+          <label class="field">
+            <span>Categoria</span>
+            <select name="category">
+              <option value="all">Todas</option>
+              {% for item in categories %}<option value="{{ item.slug }}">{{ item.name }}</option>{% endfor %}
+            </select>
+          </label>
+          <label class="field">
+            <span>Gravidade</span>
+            <select name="severity">
+              <option value="all">Todas</option>
+              <option value="low">Baixa</option>
+              <option value="moderate">Moderada</option>
+              <option value="high">Alta</option>
+              <option value="critical">Crítica</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Status</span>
+            <select name="status">
+              <option value="all">Todos</option>
+              <option value="open">Aberta</option>
+              <option value="in_review">Em análise</option>
+              <option value="resolved">Resolvida</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Data inicial</span>
+            <input type="date" name="start_date">
+          </label>
+          <label class="field">
+            <span>Data final</span>
+            <input type="date" name="end_date">
+          </label>
+          <div class="filter-actions">
+            <button class="button button-quiet" type="reset">Limpar</button>
+            <a class="button button-secondary" id="export-link" href="{{ url_for('pages.export_occurrences') }}">Baixar relatório offline</a>
+          </div>
+        </form>
+
+        <div class="map-layout">
+          <div class="map-card">
+            <div id="occurrence-map" class="map" role="region" aria-label="Mapa das ocorrências de Joinville"></div>
+            <p class="map-caption"><span id="result-count">Carregando…</span> · Selecione um marcador ou item da lista.</p>
+          </div>
+          <aside class="ranking-panel" aria-labelledby="ranking-title">
+            <p class="eyebrow">Concentração</p>
+            <h3 id="ranking-title">Bairros em destaque</h3>
+            <ol id="neighborhood-ranking" class="ranking-list"></ol>
+            <h3>Categorias</h3>
+            <div id="category-ranking" class="category-bars"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ocorrencias" aria-labelledby="occurrences-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Histórico consultável</p>
+            <h2 id="occurrences-title">Ocorrências recentes</h2>
+          </div>
+          {% if g.user %}<button class="button button-primary" type="button" data-open-create>Nova ocorrência</button>{% endif %}
+        </div>
+        <div id="occurrence-list" class="occurrence-list" aria-live="polite" aria-busy="true"></div>
+      </div>
+    </section>
+
+    {% if g.user %}
+      <dialog class="dialog dialog-wide" id="create-dialog" aria-labelledby="create-title">
+        <form id="create-form">
+          <div class="dialog-header">
+            <div><p class="eyebrow">Novo relato</p><h2 id="create-title">Registrar ocorrência</h2></div>
+            <button class="icon-button" type="button" data-close-dialog aria-label="Fechar cadastro">×</button>
+          </div>
+          <p class="form-intro">Informe apenas dados sobre o local e a ocorrência. Não inclua documentos ou informações pessoais.</p>
+          <div class="form-grid">
+            <label class="field field-full"><span>Resumo <b aria-hidden="true">*</b></span><input name="title" minlength="5" maxlength="90" required></label>
+            <label class="field field-full"><span>Descrição <b aria-hidden="true">*</b></span><textarea name="description" minlength="20" maxlength="1000" rows="5" required></textarea></label>
+            <label class="field"><span>Categoria <b aria-hidden="true">*</b></span><select name="category" required>{% for item in categories %}<option value="{{ item.slug }}">{{ item.name }}</option>{% endfor %}</select></label>
+            <label class="field"><span>Gravidade <b aria-hidden="true">*</b></span><select name="severity" required><option value="low">Baixa</option><option value="moderate">Moderada</option><option value="high">Alta</option><option value="critical">Crítica</option></select></label>
+            <label class="field"><span>Bairro <b aria-hidden="true">*</b></span><select name="neighborhood" required><option value="">Selecione</option>{% for item in neighborhoods %}<option value="{{ item.name }}">{{ item.name }}</option>{% endfor %}</select></label>
+            <label class="field"><span>Quando ocorreu <b aria-hidden="true">*</b></span><input type="datetime-local" name="happened_at" required></label>
+            <label class="field field-full"><span>Endereço ou referência <b aria-hidden="true">*</b></span><input name="address" minlength="5" maxlength="160" required></label>
+            <div class="honeypot" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          </div>
+          <div class="location-layout">
+            <div>
+              <h3>Localização aproximada</h3>
+              <p>Clique no mapa para marcar o ponto. Evite indicar residências particulares.</p>
+              <div id="picker-map" class="picker-map" role="region" aria-label="Escolher localização da ocorrência"></div>
+            </div>
+            <div class="coordinate-fields">
+              <label class="field"><span>Latitude</span><input name="latitude" inputmode="decimal" readonly required></label>
+              <label class="field"><span>Longitude</span><input name="longitude" inputmode="decimal" readonly required></label>
+              <button class="button button-secondary" type="button" id="use-location">Usar meu local</button>
+            </div>
+          </div>
+          <p class="form-error" id="create-error" role="alert" hidden></p>
+          <div class="dialog-actions"><button class="button button-quiet" type="button" data-close-dialog>Cancelar</button><button class="button button-primary" type="submit">Registrar ocorrência</button></div>
+        </form>
+      </dialog>
+    {% endif %}
+
+    <dialog class="dialog" id="detail-dialog" aria-labelledby="detail-title">
+      <div class="dialog-header"><div><p class="eyebrow">Detalhes e acompanhamento</p><h2 id="detail-title">Ocorrência</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Fechar detalhes">×</button></div>
+      <div id="detail-content" aria-live="polite"></div>
+    </dialog>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% endblock %}

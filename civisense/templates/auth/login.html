@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Entrar | CiviSense Joinville{% endblock %}
+{% block content %}
+  <section class="auth-section">
+    <div class="auth-card">
+      <p class="eyebrow">Acesso ao sistema</p>
+      <h1>Entre para registrar e acompanhar ocorrências.</h1>
+      <p>O avaliador pode usar as contas demonstrativas documentadas no README.</p>
+      <form method="post" class="auth-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label class="field"><span>E-mail</span><input type="email" name="email" autocomplete="username" required autofocus></label>
+        <label class="field"><span>Senha</span><input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="button button-primary" type="submit">Entrar</button>
+      </form>
+      <a class="back-link" href="{{ url_for('pages.index') }}">Voltar ao mapa</a>
+    </div>
+  </section>
+{% endblock %}

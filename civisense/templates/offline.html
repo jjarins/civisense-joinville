@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Sem conexão | CiviSense Joinville{% endblock %}
+{% block content %}
+  <section class="message-page">
+    <p class="eyebrow">Modo offline</p>
+    <h1>Você está sem conexão.</h1>
+    <p>A página inicial e os arquivos já visitados continuam disponíveis. Reconecte-se para consultar ou registrar ocorrências.</p>
+    <a class="button button-primary" href="{{ url_for('pages.index') }}">Tentar novamente</a>
+  </section>
+{% endblock %}

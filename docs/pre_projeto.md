@@ -1,53 +1,91 @@
 # Pré-Projeto — CiviSense Joinville
 
----
+## 1. Identificação da equipe
 
-## 1. Identificação da Equipe
+- **Projeto:** CiviSense Joinville
+- **Integrante:** João Pedro Budal Arins — [@jjarins](https://github.com/jjarins)
+- **Responsabilidades:** banco de dados, backend Flask, API REST, interface responsiva, testes e documentação.
 
-- **Nome do projeto:** CiviSense Joinville
-- **Membros:**
+## 2. Elevator pitch
 
-| Nome                     | GitHub                                          | Responsabilidades                                                        |
-| ------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------ |
-| João Pedro Budal Arins   | [jjarins](https://github.com/jjarins)           | Fullstack — banco de dados, API, interface web, testes e documentação |
+> Para moradores de Joinville que encontram alagamentos e problemas urbanos sem um registro centralizado, o CiviSense é uma aplicação web que permite registrar, localizar e acompanhar ocorrências por bairro, categoria e gravidade. Diferente de relatos dispersos em grupos de mensagens, mantém um histórico pesquisável e um relatório que funciona offline.
 
----
+## 3. Público-alvo e contexto
 
-## 2. Elevator Pitch
+- **Quem usa:** moradores que circulam pela cidade, lideranças comunitárias e estudantes interessados em dados urbanos.
+- **Situação:** consulta no computador antes de um deslocamento e registro pelo celular ao encontrar um problema.
+- **Vantagem sobre planilha, papel ou WhatsApp:** centraliza localização, categoria e estado do relato; permite combinar filtros; mantém histórico; produz um arquivo compartilhável e pesquisável.
 
-> Para **moradores de Joinville** que enfrentam **alagamentos recorrentes e problemas urbanos espalhados sem registro centralizado**, o **CiviSense Joinville** é uma aplicação web que permite **registrar, visualizar em mapa e acompanhar ocorrências urbanas e climáticas por bairro, categoria e gravidade**. Diferente de relatos em redes sociais e grupos de WhatsApp, nós **organizamos tudo em um banco de dados relacional com mapa interativo, filtros e painel de estatísticas, criando um histórico consultável e útil para a cidade**.
+## 4. Funcionalidades principais
 
----
+1. Como morador autenticado, quero cadastrar uma ocorrência com categoria, bairro, gravidade e localização para documentar o problema.
+2. Como visitante, quero consultar os relatos no mapa e na lista para conhecer a situação de uma área.
+3. Como visitante, quero combinar busca, bairro, categoria, gravidade, status e período para encontrar um recorte específico.
+4. Como administrador, quero atualizar ou excluir relatos e manter um histórico de status para moderar os dados.
+5. Como liderança comunitária, quero exportar o recorte em um HTML pesquisável e offline para apresentar em uma reunião.
 
-## 3. Público-Alvo e Contexto
+## 5. Escopo negativo
 
-- **Quem vai usar?** Moradores de Joinville que se deslocam diariamente pela cidade — motoristas, ciclistas, pedestres — e que precisam saber onde há buracos, ruas alagadas ou vias interditadas. Também estudantes e pesquisadores interessados em dados urbanos de Joinville.
+- Não haverá aplicativo mobile nativo; a entrega é uma PWA web responsiva.
+- Não haverá integração com sistemas da Prefeitura ou da Defesa Civil.
+- Não haverá previsão de enchentes, análise preditiva ou moderação automática por IA.
+- Não haverá notificações por e-mail, SMS ou push.
+- A integração climática mostrará somente o contexto atual fornecido pela Open-Meteo; não substituirá alertas oficiais.
+- Não haverá upload de fotos, evitando dados pessoais e aumentando o escopo de armazenamento.
 
-- **Em que situação?** No computador de casa para consultar o mapa antes de sair, ou no celular durante o trajeto para registrar um problema que acabou de encontrar (rua alagada, buraco, árvore caída). Também em reuniões comunitárias para mostrar dados sobre problemas recorrentes no bairro.
+## 6. Modelo de dados preliminar
 
-- **Por que isso é melhor que planilha/papel/WhatsApp?** Hoje as informações sobre problemas urbanos em Joinville ficam fragmentadas em dezenas de grupos de WhatsApp, posts no Facebook e relatos verbais. Não existe histórico consultável, não há como filtrar por bairro ou gravidade, e a informação se perde em poucas horas no fluxo de mensagens. O CiviSense centraliza tudo com geolocalização, categorias padronizadas e status de acompanhamento, permitindo consultar que problemas afetam determinado bairro ao longo de meses — algo impossível com mensagens efêmeras.
+```text
+USUARIO (id, nome, email, senha_hash, perfil, criado_em)
+CATEGORIA (id, slug, nome, cor)
+BAIRRO (id, nome, latitude, longitude)
+OCORRENCIA (id, titulo, descricao, categoria_id, bairro_id, gravidade,
+            status, endereco, latitude, longitude, data_observada,
+            usuario_id, criado_em, atualizado_em)
+HISTORICO (id, ocorrencia_id, status, observacao, usuario_id, criado_em)
 
----
+Relacionamentos:
+- uma Categoria classifica muitas Ocorrências;
+- um Bairro contém muitas Ocorrências;
+- um Usuário cria muitas Ocorrências;
+- uma Ocorrência possui muitos itens de Histórico.
+```
 
-## 4. Funcionalidades Principais
+## 7. Fluxo principal
 
-1. **Cadastrar ocorrências urbanas e climáticas** — Como morador, quero registrar um problema (buraco, alagamento, árvore caída, iluminação defeituosa etc.) informando categoria, bairro, gravidade, localização e descrição, para que fique documentado e visível para outros cidadãos.
+1. O Flask gera a página inicial com Jinja2.
+2. O JavaScript Vanilla chama a API REST usando `fetch()`.
+3. A rota passa a regra para a camada de serviço.
+4. O serviço valida os dados e chama o repositório.
+5. O repositório executa SQL parametrizado no SQLite.
+6. A resposta JSON atualiza mapa, lista e indicadores sem recarregar a página.
 
-2. **Visualizar ocorrências em mapa interativo** — Como usuário, quero ver todas as ocorrências posicionadas em um mapa de Joinville com marcadores coloridos por categoria, para identificar rapidamente as áreas mais problemáticas antes de me deslocar.
+## 8. Wireframes
 
-3. **Filtrar ocorrências por critérios combinados** — Como usuário, quero filtrar as ocorrências por bairro, categoria, gravidade, status e período, para encontrar informações relevantes sem percorrer uma lista enorme.
+### Computador
 
-4. **Consultar painel de estatísticas** — Como cidadão ou pesquisador, quero ver um painel com indicadores (total de ocorrências abertas, bairros com mais registros, categorias mais frequentes, problemas resolvidos), para ter uma visão geral da situação urbana da cidade.
+![Wireframe para computador](./wireframe-desktop.svg)
 
-5. **Exportar relatório offline** — Como participante de reunião comunitária, quero exportar um relatório HTML com os dados filtrados do meu bairro, contendo tabela e resumo estatístico, para apresentar sem depender de internet no local.
+### Celular
 
----
+![Wireframe para celular](./wireframe-mobile.svg)
 
-## 5. Escopo Negativo — O que NÃO faremos
+## 9. Stack confirmada
 
-- **Não teremos integração com APIs climáticas em tempo real** (previsão do tempo, alertas automáticos da Defesa Civil). As ocorrências climáticas serão registradas manualmente pelos usuários.
-- **Não teremos aplicativo mobile nativo.** A aplicação será web responsiva acessível pelo navegador do celular.
-- **Não teremos moderação automática de conteúdo** (IA para detectar registros falsos ou duplicados). A moderação, se necessária, será feita via painel administrativo simples.
-- **Não faremos integração com sistemas da prefeitura ou órgãos públicos.** O sistema é independente e colaborativo.
-- **Não teremos notificações push, e-mail ou SMS.** A consulta será ativa (o usuário acessa o sistema para ver as informações).
-- **Não teremos análise preditiva ou machine learning** para prever enchentes ou problemas futuros.
+- [x] Flask + Jinja2
+- [x] SQLite
+- [x] HTML + CSS Grid + JavaScript Vanilla
+- [x] GitHub com branches e pull request
+
+Bibliotecas adicionais:
+
+- **Leaflet:** desenha o mapa e os marcadores sem impor framework ao restante do frontend.
+- **Requests:** faz a chamada servidor-servidor à Open-Meteo com timeout explícito.
+- **Pytest/Coverage:** automatiza testes de regras, permissões e segurança.
+- **Waitress:** executa o Flask em modo WSGI fora do servidor de desenvolvimento.
+
+## 10. Autoavaliação de riscos
+
+1. **Parte mais temida:** manter mapa, filtros e CRUD sincronizados sem framework frontend. A mitigação é separar o JavaScript em módulos pequenos e testar a API antes da interface.
+2. **Se um membro sumir:** a equipe tem um integrante; por isso o escopo foi limitado a cinco funcionalidades, o seed permite recuperar o ambiente e os testes reduzem regressões.
+3. **Caminho feliz mínimo:** login, cadastro de uma ocorrência, consulta no mapa/lista e exportação HTML offline. Mesmo sem a integração climática ou PWA, esse fluxo já entrega valor.

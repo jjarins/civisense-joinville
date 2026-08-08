@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Relatório CiviSense Joinville</title>
+    <style>
+      :root{font-family:Arial,sans-serif;color:#102a43;background:#f8fafc;color-scheme:light}*{box-sizing:border-box}body{margin:0}header,main,footer{width:min(1100px,calc(100% - 32px));margin:auto}header{padding:48px 0 24px;border-bottom:3px solid #0f766e}h1{margin:8px 0;font-size:clamp(2rem,5vw,4rem);line-height:1}.eyebrow{color:#0f766e;font:700 .75rem/1.2 monospace;text-transform:uppercase;letter-spacing:.12em}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:32px 0;background:#cbd5e1;border:1px solid #cbd5e1}.summary div{background:white;padding:20px}.summary strong{display:block;font-size:2rem}.controls{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:24px 0}.controls label{font-weight:700}.controls input,.controls select{width:100%;margin-top:6px;padding:12px;border:1px solid #94a3b8;background:white;font:inherit}table{width:100%;border-collapse:collapse;background:white}th,td{padding:12px;text-align:left;border-bottom:1px solid #cbd5e1;vertical-align:top}th{background:#e2e8f0}tr[hidden]{display:none}.badge{display:inline-block;padding:3px 7px;border:1px solid #94a3b8;font-size:.75rem}footer{padding:32px 0;color:#475569}@media(max-width:700px){.summary{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr}table,tbody,tr,td{display:block}thead{position:absolute;left:-9999px}tr{padding:12px;border-bottom:1px solid #94a3b8}td{border:0;padding:5px 0}td:before{content:attr(data-label) ": ";font-weight:700}}@media print{.controls{display:none}body{background:white}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Relatório offline · gerado em {{ generated_on }}</p>
+      <h1>CiviSense Joinville</h1>
+      <p>Recorte exportado da base de ocorrências urbanas e climáticas. Este arquivo funciona sem servidor e permite pesquisa local.</p>
+    </header>
+    <main>
+      <section class="summary" aria-label="Resumo">
+        <div><span>Total</span><strong>{{ summary.total }}</strong></div>
+        <div><span>Abertas</span><strong>{{ summary.open }}</strong></div>
+        <div><span>Em análise</span><strong>{{ summary.in_review }}</strong></div>
+        <div><span>Resolvidas</span><strong>{{ summary.resolved }}</strong></div>
+      </section>
+      <section aria-labelledby="records-title">
+        <h2 id="records-title">Ocorrências exportadas</h2>
+        <div class="controls">
+          <label>Pesquisar neste arquivo<input id="local-search" type="search" placeholder="Título, bairro ou endereço"></label>
+          <label>Status<select id="local-status"><option value="all">Todos</option><option value="open">Aberta</option><option value="in_review">Em análise</option><option value="resolved">Resolvida</option></select></label>
+        </div>
+        <p id="local-count" aria-live="polite">{{ occurrences|length }} registros</p>
+        <table>
+          <thead><tr><th>Título</th><th>Bairro</th><th>Categoria</th><th>Gravidade</th><th>Status</th><th>Observada em</th></tr></thead>
+          <tbody id="records-body">
+            {% for item in occurrences %}
+              <tr data-search="{{ (item.title ~ ' ' ~ item.neighborhood ~ ' ' ~ item.address)|lower }}" data-status="{{ item.status }}">
+                <td data-label="Título"><strong>{{ item.title }}</strong><br><small>{{ item.address }}</small></td>
+                <td data-label="Bairro">{{ item.neighborhood }}</td>
+                <td data-label="Categoria">{{ item.category_name }}</td>
+                <td data-label="Gravidade"><span class="badge">{{ item.severity }}</span></td>
+                <td data-label="Status"><span class="badge">{{ item.status }}</span></td>
+                <td data-label="Observada em"><time datetime="{{ item.happened_at }}">{{ item.happened_at[:16].replace('T', ' ') }}</time></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    </main>
+    <footer>Relatório demonstrativo. O CiviSense é independente e não representa órgãos públicos.</footer>
+    <script>
+      (()=>{const search=document.querySelector('#local-search');const status=document.querySelector('#local-status');const rows=[...document.querySelectorAll('#records-body tr')];const count=document.querySelector('#local-count');function filter(){const term=search.value.trim().toLocaleLowerCase('pt-BR');let visible=0;rows.forEach(row=>{const show=(!term||row.dataset.search.includes(term))&&(status.value==='all'||row.dataset.status===status.value);row.hidden=!show;if(show)visible+=1});count.textContent=`${visible} registro${visible===1?'':'s'}`}search.addEventListener('input',filter);status.addEventListener('change',filter)})();
+    </script>
+  </body>
+</html>

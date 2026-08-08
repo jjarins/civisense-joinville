@@ -1,30 +1,21 @@
-FROM node:20-bookworm-slim AS dependencies
+FROM python:3.12-slim
+
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    CIVISENSE_DATABASE_PATH=/app/data/civisense.sqlite3 \
+    SECRET_KEY=altere-esta-chave-em-producao
 
-FROM node:20-bookworm-slim AS builder
-WORKDIR /app
-ENV NEXT_TELEMETRY_DISABLED=1
-COPY --from=dependencies /app/node_modules ./node_modules
-COPY . .
-RUN npm run build
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt \
+    && useradd --create-home --uid 1001 civisense
 
-FROM node:20-bookworm-slim AS runner
-WORKDIR /app
-ENV NODE_ENV=production \
-    NEXT_TELEMETRY_DISABLED=1 \
-    HOSTNAME=0.0.0.0 \
-    PORT=3000 \
-    CIVISENSE_DATABASE_PATH=/app/data/civisense.db
+COPY --chown=civisense:civisense . .
+RUN mkdir -p /app/data && chown -R civisense:civisense /app/data
 
-RUN groupadd --system --gid 1001 nodejs \
-    && useradd --system --uid 1001 --gid nodejs nextjs
-
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-RUN mkdir -p /app/data && chown -R nextjs:nodejs /app/data
-
-USER nextjs
-EXPOSE 3000
+USER civisense
+EXPOSE 5000
 VOLUME ["/app/data"]
-CMD ["node", "server.js"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=3)"
+CMD ["sh", "-c", "python seed.py && waitress-serve --host=0.0.0.0 --port=5000 run:app"]

@@ -1,31 +1,35 @@
-# Dependências e build
+# Ambiente Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Artefatos de uma versão anterior e dependências locais
 node_modules/
 .next/
-out/
 .vercel/
+*.tsbuildinfo
 
 # Ambiente local
 .env
-.env.local
-.env.*.local
+.env.*
 !.env.example
 
 # Banco local e arquivos gerados
+instance/
+data/*.sqlite3
+data/*.sqlite3-*
 data/*.db
-data/*.db-*
 reports/
-
-# Testes
-coverage/
-playwright-report/
-test-results/
 .playwright-cli/
 output/
+docs/*.pptx.inspect.ndjson
+docs/apresentacao-civisense/
 
 # Sistema e editores
 .DS_Store
 Thumbs.db
-*.tsbuildinfo
-
-# Arquivo de planejamento interno (não faz parte do entregável)
-plano-pre-projeto-civisense-jlle.md
+*.log
