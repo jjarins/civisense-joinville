@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+venv
+__pycache__
+.pytest_cache
+.playwright-cli
+htmlcov
+.coverage
+instance
+data/*.sqlite3
+data/*.sqlite3-*
+.env*
+*.log

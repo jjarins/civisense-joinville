@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title">
+  <title id="title">Wireframe mobile do CiviSense</title>
+  <style>.frame{fill:#fff;stroke:#52687a;stroke-width:1.5}.soft{fill:#e8eef2;stroke:#9fb3c3;stroke-width:1.5}.accent{fill:#d9efec;stroke:#0f766e;stroke-width:2}.t{font:700 14px Segoe UI,sans-serif;fill:#102a43}.s{font:10px Segoe UI,sans-serif;fill:#52687a}.line{stroke:#9fb3c3;stroke-width:4;stroke-linecap:round}</style>
+  <rect width="390" height="844" fill="#f7f9fb"/>
+  <rect x="14" y="14" width="362" height="55" class="frame"/><text x="30" y="47" class="t">CiviSense</text><rect x="305" y="27" width="52" height="28" class="accent"/>
+  <rect x="14" y="82" width="362" height="210" class="soft"/><text x="30" y="112" class="s">OBSERVATÓRIO CÍVICO</text><text x="30" y="145" class="t">Mensagem principal em</text><text x="30" y="166" class="t">duas ou três linhas</text><path d="M30 193H320M30 209H260" class="line"/><rect x="30" y="232" width="330" height="42" class="accent"/>
+  <rect x="14" y="305" width="174" height="86" class="frame"/><rect x="202" y="305" width="174" height="86" class="frame"/><rect x="14" y="405" width="174" height="86" class="frame"/><rect x="202" y="405" width="174" height="86" class="frame"/><text x="30" y="338" class="s">INDICADORES</text>
+  <rect x="14" y="504" width="362" height="135" class="frame"/><text x="30" y="530" class="t">Filtros empilhados</text><rect x="30" y="548" width="330" height="32" class="soft"/><rect x="30" y="590" width="158" height="32" class="soft"/><rect x="202" y="590" width="158" height="32" class="soft"/>
+  <rect x="14" y="652" width="362" height="178" class="accent"/><text x="30" y="680" class="t">Mapa em largura total</text><circle cx="120" cy="740" r="9" fill="#0f766e"/><circle cx="280" cy="715" r="9" fill="#b42318"/>
+</svg>

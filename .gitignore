@@ -1,0 +1,35 @@
+# Ambiente Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Artefatos de uma versão anterior e dependências locais
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+
+# Ambiente local
+.env
+.env.*
+!.env.example
+
+# Banco local e arquivos gerados
+instance/
+data/*.sqlite3
+data/*.sqlite3-*
+data/*.db
+reports/
+.playwright-cli/
+output/
+docs/*.pptx.inspect.ndjson
+docs/apresentacao-civisense/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+*.log

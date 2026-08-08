@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Administração | CiviSense Joinville{% endblock %}
+{% block content %}
+  <section class="section admin-section" data-admin>
+    <div class="container">
+      <div class="section-heading">
+        <div><p class="eyebrow">Área restrita</p><h1>Moderação de ocorrências</h1></div>
+        <p>Atualize dados, registre mudanças de status ou exclua relatos inadequados.</p>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <caption class="visually-hidden">Ocorrências cadastradas e ações administrativas</caption>
+          <thead><tr><th>Ocorrência</th><th>Bairro</th><th>Gravidade</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody id="admin-table-body"><tr><td colspan="5">Carregando registros…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <dialog class="dialog" id="edit-dialog" aria-labelledby="edit-title">
+      <form id="edit-form">
+        <div class="dialog-header"><div><p class="eyebrow">CRUD administrativo</p><h2 id="edit-title">Editar ocorrência</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Fechar edição">×</button></div>
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label class="field field-full"><span>Título</span><input name="title" minlength="5" maxlength="90" required></label>
+          <label class="field field-full"><span>Descrição</span><textarea name="description" minlength="20" maxlength="1000" rows="4" required></textarea></label>
+          <label class="field"><span>Categoria</span><select name="category">{% for item in categories %}<option value="{{ item.slug }}">{{ item.name }}</option>{% endfor %}</select></label>
+          <label class="field"><span>Bairro</span><select name="neighborhood">{% for item in neighborhoods %}<option value="{{ item.name }}">{{ item.name }}</option>{% endfor %}</select></label>
+          <label class="field"><span>Gravidade</span><select name="severity"><option value="low">Baixa</option><option value="moderate">Moderada</option><option value="high">Alta</option><option value="critical">Crítica</option></select></label>
+          <label class="field"><span>Status</span><select name="status"><option value="open">Aberta</option><option value="in_review">Em análise</option><option value="resolved">Resolvida</option></select></label>
+          <label class="field field-full"><span>Endereço</span><input name="address" minlength="5" maxlength="160" required></label>
+          <label class="field"><span>Latitude</span><input name="latitude" type="number" step="0.00001" required></label>
+          <label class="field"><span>Longitude</span><input name="longitude" type="number" step="0.00001" required></label>
+          <label class="field"><span>Data observada</span><input name="happened_at" type="datetime-local" required></label>
+          <label class="field field-full"><span>Nota da mudança</span><input name="note" minlength="3" maxlength="300" value="Status atualizado pela administração." required></label>
+        </div>
+        <p class="form-error" id="edit-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="button button-quiet" type="button" data-close-dialog>Cancelar</button><button class="button button-primary" type="submit">Salvar alterações</button></div>
+      </form>
+    </dialog>
+  </section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>{% endblock %}

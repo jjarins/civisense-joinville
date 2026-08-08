@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Arquitetura didática do CiviSense</title>
+  <desc id="desc">Fluxo do navegador para Flask, camada de serviço, repositório, SQLite e API Open-Meteo.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0 0 9 3 0 6Z" fill="#52687a"/></marker>
+    <style>.box{fill:#fff;stroke:#9fb3c3;stroke-width:2}.accent{fill:#d9efec;stroke:#0f766e;stroke-width:3}.title{font:700 24px Segoe UI,sans-serif;fill:#102a43}.label{font:700 18px Segoe UI,sans-serif;fill:#102a43}.copy{font:15px Segoe UI,sans-serif;fill:#52687a}.line{fill:none;stroke:#52687a;stroke-width:3;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="700" fill="#f7f9fb"/>
+  <text x="60" y="62" class="title">CiviSense Joinville — fluxo de dados</text>
+  <rect x="60" y="120" width="240" height="160" rx="8" class="accent"/>
+  <text x="85" y="160" class="label">Navegador</text><text x="85" y="195" class="copy">HTML semântico + CSS Grid</text><text x="85" y="223" class="copy">JavaScript Vanilla + fetch()</text><text x="85" y="251" class="copy">Leaflet + Service Worker</text>
+  <rect x="380" y="120" width="240" height="160" rx="8" class="box"/>
+  <text x="405" y="160" class="label">Flask</text><text x="405" y="195" class="copy">Views + Jinja2</text><text x="405" y="223" class="copy">API Blueprint (JSON)</text><text x="405" y="251" class="copy">Auth + sessões + CSRF</text>
+  <rect x="700" y="120" width="240" height="160" rx="8" class="accent"/>
+  <text x="725" y="160" class="label">Service Layer</text><text x="725" y="195" class="copy">Validação e permissões</text><text x="725" y="223" class="copy">Resumo e histórico</text><text x="725" y="251" class="copy">Regras de negócio</text>
+  <rect x="700" y="380" width="240" height="160" rx="8" class="box"/>
+  <text x="725" y="420" class="label">Repository</text><text x="725" y="455" class="copy">SQL parametrizado</text><text x="725" y="483" class="copy">CRUD e relacionamentos</text><text x="725" y="511" class="copy">Conversão de registros</text>
+  <rect x="380" y="380" width="240" height="160" rx="8" class="accent"/>
+  <text x="405" y="420" class="label">SQLite</text><text x="405" y="455" class="copy">Usuários e perfis</text><text x="405" y="483" class="copy">Ocorrências e histórico</text><text x="405" y="511" class="copy">Categorias e bairros</text>
+  <rect x="980" y="380" width="170" height="160" rx="8" class="box"/>
+  <text x="1005" y="420" class="label">Open-Meteo</text><text x="1005" y="455" class="copy">API externa</text><text x="1005" y="483" class="copy">Clima atual</text><text x="1005" y="511" class="copy">Timeout + cache</text>
+  <path d="M300 200H380" class="line"/><path d="M620 200H700" class="line"/><path d="M820 280V380" class="line"/><path d="M700 460H620" class="line"/><path d="M940 460H980" class="line"/>
+  <path d="M380 235H330V320H1060V380" class="line" opacity=".55"/>
+  <text x="60" y="630" class="copy">Resposta: SQLite → Repository → Service → Flask API → JSON → DOM/mapa, sem recarregar a página.</text>
+</svg>

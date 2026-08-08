@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Página de apresentação do projeto acadêmico CiviSense Joinville.">
+    <title>CiviSense Joinville — Projeto Integrador</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./pages.css">
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav" aria-label="Navegação">
+        <a class="brand" href="#inicio">CiviSense <span>Joinville</span></a>
+        <a href="#solucao">Solução</a>
+        <a href="#tecnologia">Tecnologia</a>
+        <a class="button small" href="https://github.com/jjarins/civisense-joinville">Ver repositório</a>
+      </nav>
+      <div class="hero-grid" id="inicio">
+        <div>
+          <p class="eyebrow">Projeto Integrador · BFD Full Stack Python/JavaScript</p>
+          <h1>Relatos da cidade, organizados para não desaparecer.</h1>
+          <p class="lead">Uma aplicação Flask para registrar, localizar, filtrar e acompanhar ocorrências urbanas e climáticas em Joinville.</p>
+          <a class="button" href="https://github.com/jjarins/civisense-joinville#instalação-e-execução">Executar o projeto</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Backend</dt><dd>Python + Flask</dd></div>
+          <div><dt>Frontend</dt><dd>HTML, CSS Grid e JS Vanilla</dd></div>
+          <div><dt>Dados</dt><dd>SQLite relacional</dd></div>
+          <div><dt>Qualidade</dt><dd>Testes, WCAG e Docker</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="solucao">
+        <div class="heading"><p class="eyebrow">Problema e resposta</p><h2>Do grupo de mensagens para um histórico consultável.</h2></div>
+        <div class="feature-grid">
+          <article><span>01</span><h3>Registre</h3><p>Categoria, bairro, gravidade, descrição e ponto aproximado no mapa.</p></article>
+          <article><span>02</span><h3>Encontre</h3><p>Filtros combinados atualizam mapa, lista e indicadores sem recarregar a página.</p></article>
+          <article><span>03</span><h3>Acompanhe</h3><p>Cada alteração de status permanece documentada no histórico da ocorrência.</p></article>
+          <article><span>04</span><h3>Compartilhe</h3><p>O relatório HTML funciona offline e mantém busca e filtro local.</p></article>
+        </div>
+      </section>
+
+      <section class="section screenshot-section" aria-labelledby="interface-title">
+        <div class="heading"><p class="eyebrow">Interface responsiva</p><h2 id="interface-title">Pensada para consulta no computador e registro no celular.</h2></div>
+        <figure><img src="./civisense-desktop.png" alt="Tela principal do CiviSense com indicadores, filtros e mapa"><figcaption>Aplicação executada localmente com dados demonstrativos.</figcaption></figure>
+      </section>
+
+      <section class="section" id="tecnologia">
+        <div class="heading"><p class="eyebrow">Arquitetura didática</p><h2>Separação suficiente para aprender, simples o bastante para explicar.</h2></div>
+        <img class="architecture" src="./arquitetura.svg" alt="Fluxo entre navegador, Flask, Service Layer, Repository, SQLite e Open-Meteo">
+        <div class="tech-list"><span>Jinja2</span><span>API REST</span><span>fetch()</span><span>Leaflet</span><span>Open-Meteo</span><span>Pytest</span><span>PWA</span><span>Docker</span></div>
+      </section>
+    </main>
+
+    <footer>
+      <div><strong>CiviSense Joinville</strong><p>Desenvolvido por João Pedro Budal Arins.</p></div>
+      <div class="footer-actions">
+        <a href="./apresentacao-civisense.pptx">Baixar apresentação</a>
+        <a class="button" href="https://github.com/jjarins/civisense-joinville">Código e instruções no GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>

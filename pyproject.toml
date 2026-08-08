@@ -1,0 +1,23 @@
+[project]
+name = "civisense-joinville"
+version = "1.0.0"
+description = "Plataforma colaborativa para ocorrências urbanas de Joinville"
+requires-python = ">=3.12"
+dependencies = [
+    "Flask==3.1.2",
+    "requests==2.32.5",
+    "python-dotenv==1.1.1",
+    "waitress==3.0.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --disable-warnings"
+
+[tool.coverage.run]
+branch = true
+source = ["civisense"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
