@@ -24,7 +24,7 @@
 
         <aside class="weather-panel" aria-labelledby="weather-title">
           <div class="weather-heading">
-            <p class="eyebrow">Integração externa</p>
+            <p class="eyebrow">Condições do tempo</p>
             <span class="status-dot" aria-hidden="true"></span>
           </div>
           <h2 id="weather-title">Tempo agora em Joinville</h2>
@@ -65,10 +65,10 @@
       <div class="container">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Pesquisa assíncrona</p>
+            <p class="eyebrow">Encontre uma ocorrência</p>
             <h2 id="map-title">Cruze local, categoria e situação</h2>
           </div>
-          <p>Os filtros consultam a API REST sem recarregar a página.</p>
+          <p>Combine os filtros para encontrar os relatos que você procura.</p>
         </div>
 
         <form class="filter-grid" id="filter-form" aria-label="Filtrar ocorrências">
@@ -177,8 +177,8 @@
               <div id="picker-map" class="picker-map" role="region" aria-label="Escolher localização da ocorrência"></div>
             </div>
             <div class="coordinate-fields">
-              <label class="field"><span>Latitude</span><input name="latitude" inputmode="decimal" readonly required></label>
-              <label class="field"><span>Longitude</span><input name="longitude" inputmode="decimal" readonly required></label>
+              <label class="field"><span>Latitude</span><input name="latitude" type="number" step="0.00001" min="-26.52" max="-25.96" inputmode="decimal" required></label>
+              <label class="field"><span>Longitude</span><input name="longitude" type="number" step="0.00001" min="-49.15" max="-48.58" inputmode="decimal" required></label>
               <button class="button button-secondary" type="button" id="use-location">Usar meu local</button>
             </div>
           </div>

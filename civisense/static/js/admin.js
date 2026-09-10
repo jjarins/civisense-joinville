@@ -32,6 +32,13 @@
 
   function render() {
     tableBody.replaceChildren();
+    if (!records.length) {
+      const row = element("tr");
+      const cell = element("td", "", "Nenhuma ocorrência cadastrada.");
+      cell.colSpan = 5;
+      row.append(cell);
+      tableBody.append(row);
+    }
     records.forEach((record) => {
       const row = element("tr");
       const occurrenceCell = element("td");
@@ -68,7 +75,8 @@
     ["id", "title", "description", "category", "neighborhood", "severity", "status", "address", "latitude", "longitude"].forEach((name) => {
       form.elements[name].value = record[name];
     });
-    form.elements.happened_at.value = record.happened_at.slice(0, 16);
+    form.elements.happened_at.value = API.dateTimeInput(record.happened_at);
+    form.elements.happened_at.dataset.original = record.happened_at;
     form.elements.note.value = "Status atualizado pela administração.";
     dialog.showModal();
   }
@@ -84,13 +92,16 @@
     delete payload.id;
     payload.latitude = Number(payload.latitude);
     payload.longitude = Number(payload.longitude);
+    const originalTime = form.elements.happened_at.dataset.original;
+    payload.happened_at = payload.happened_at === API.dateTimeInput(originalTime)
+      ? originalTime : `${payload.happened_at}:00-03:00`;
     try {
       await API.request(`/api/occurrences/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(payload) });
       dialog.close();
       API.showToast("Ocorrência atualizada com sucesso.");
       await load();
     } catch (error) {
-      errorBox.textContent = error.message;
+      errorBox.textContent = Object.values(error.fields ?? {}).join(" ") || error.message;
       errorBox.hidden = false;
     } finally {
       submit.disabled = false;

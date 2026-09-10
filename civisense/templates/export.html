@@ -27,7 +27,7 @@
           <label>Pesquisar neste arquivo<input id="local-search" type="search" placeholder="Título, bairro ou endereço"></label>
           <label>Status<select id="local-status"><option value="all">Todos</option><option value="open">Aberta</option><option value="in_review">Em análise</option><option value="resolved">Resolvida</option></select></label>
         </div>
-        <p id="local-count" aria-live="polite">{{ occurrences|length }} registros</p>
+        <p id="local-count" aria-live="polite">{{ occurrences|length }} registro{{ '' if occurrences|length == 1 else 's' }}</p>
         <table>
           <thead><tr><th>Título</th><th>Bairro</th><th>Categoria</th><th>Gravidade</th><th>Status</th><th>Observada em</th></tr></thead>
           <tbody id="records-body">
@@ -36,9 +36,9 @@
                 <td data-label="Título"><strong>{{ item.title }}</strong><br><small>{{ item.address }}</small></td>
                 <td data-label="Bairro">{{ item.neighborhood }}</td>
                 <td data-label="Categoria">{{ item.category_name }}</td>
-                <td data-label="Gravidade"><span class="badge">{{ item.severity }}</span></td>
-                <td data-label="Status"><span class="badge">{{ item.status }}</span></td>
-                <td data-label="Observada em"><time datetime="{{ item.happened_at }}">{{ item.happened_at[:16].replace('T', ' ') }}</time></td>
+                <td data-label="Gravidade"><span class="badge">{{ {'low': 'Baixa', 'moderate': 'Moderada', 'high': 'Alta', 'critical': 'Crítica'}[item.severity] }}</span></td>
+                <td data-label="Status"><span class="badge">{{ {'open': 'Aberta', 'in_review': 'Em análise', 'resolved': 'Resolvida'}[item.status] }}</span></td>
+                <td data-label="Observada em"><time datetime="{{ item.happened_at }}">{{ item.happened_at|local_datetime }}</time></td>
               </tr>
             {% endfor %}
           </tbody>

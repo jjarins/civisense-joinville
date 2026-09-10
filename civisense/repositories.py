@@ -76,10 +76,10 @@ class OccurrenceRepository:
                 parameters.append(value)
 
         if filters.get("start_date"):
-            conditions.append("date(o.happened_at) >= date(?)")
+            conditions.append("date(CASE WHEN length(o.happened_at) IN (16, 19) THEN o.happened_at || '-03:00' ELSE o.happened_at END, '-3 hours') >= date(?)")
             parameters.append(filters["start_date"])
         if filters.get("end_date"):
-            conditions.append("date(o.happened_at) <= date(?)")
+            conditions.append("date(CASE WHEN length(o.happened_at) IN (16, 19) THEN o.happened_at || '-03:00' ELSE o.happened_at END, '-3 hours') <= date(?)")
             parameters.append(filters["end_date"])
 
         where_clause = f" WHERE {' AND '.join(conditions)}" if conditions else ""

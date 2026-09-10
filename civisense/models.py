@@ -1,5 +1,15 @@
 from dataclasses import asdict, dataclass
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+
+
+JOINVILLE_TIMEZONE = timezone(timedelta(hours=-3))
+
+
+def local_datetime(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=JOINVILLE_TIMEZONE)
+    return parsed.astimezone(JOINVILLE_TIMEZONE)
 
 
 SEVERITIES = {"low", "moderate", "high", "critical"}
@@ -30,7 +40,8 @@ class OccurrenceData:
         errors: dict[str, str] = {}
 
         def text(field: str, minimum: int, maximum: int) -> str:
-            value = str(payload.get(field, "")).strip()
+            raw_value = payload.get(field, "")
+            value = raw_value.strip() if isinstance(raw_value, str) else ""
             if not partial or field in payload:
                 if not minimum <= len(value) <= maximum:
                     errors[field] = f"Informe entre {minimum} e {maximum} caracteres."
@@ -51,7 +62,9 @@ class OccurrenceData:
             errors["status"] = "Status inválido."
         if not partial or "happened_at" in payload:
             try:
-                datetime.fromisoformat(happened_at.replace("Z", "+00:00"))
+                if "T" not in happened_at or len(happened_at) < 16:
+                    raise ValueError("Informe data e hora.")
+                happened_at = local_datetime(happened_at).isoformat()
             except ValueError:
                 errors["happened_at"] = "Data e hora inválidas."
 

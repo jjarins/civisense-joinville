@@ -24,7 +24,7 @@ def csrf_protect(view):
     def wrapped_view(*args, **kwargs):
         sent_token = request.headers.get("X-CSRF-Token") or request.form.get("csrf_token", "")
         stored_token = session.get("csrf_token", "")
-        if not stored_token or not compare_digest(stored_token, sent_token):
+        if not stored_token or not compare_digest(stored_token.encode(), sent_token.encode()):
             if request.path.startswith("/api/"):
                 return jsonify(error={"message": "Token de segurança inválido."}), 403
             abort(403)

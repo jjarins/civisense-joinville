@@ -93,6 +93,8 @@ def register_error_handlers(app: Flask) -> None:
 def register_security_headers(app: Flask) -> None:
     @app.after_request
     def add_headers(response):
+        if request.endpoint not in {"static", "pages.offline", "pages.service_worker"}:
+            response.headers["Cache-Control"] = "no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"

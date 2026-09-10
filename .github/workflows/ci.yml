@@ -28,5 +28,14 @@ jobs:
       - name: Check Python syntax
         run: python -m compileall -q civisense run.py seed.py
 
-      - name: Run unit tests
-        run: python -m pytest -q
+      - name: Check JavaScript syntax
+        run: |
+          node --check civisense/static/js/api.js
+          node --check civisense/static/js/app.js
+          node --check civisense/static/js/admin.js
+          node --check civisense/static/service-worker.js
+
+      - name: Run tests and check coverage
+        run: |
+          python -m coverage run -m pytest -q
+          python -m coverage report --fail-under=80

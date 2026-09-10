@@ -1,5 +1,7 @@
 # Plano de Implementação do Pré-Projeto
 
+> Documento inicial preservado como histórico. O escopo e a stack da entrega final estão em [docs/pre_projeto.md](docs/pre_projeto.md) e [README.md](README.md). As tecnologias e etapas futuras descritas abaixo não representam a aplicação Flask entregue.
+
 # CiviSense Joinville
 
 ## 1. Visão geral
@@ -576,4 +578,3 @@ Para tornar o projeto mais forte academicamente, a apresentação deve destacar:
 Criar o repositório público `civisense-joinville` no GitHub e subir apenas a estrutura inicial de documentação.
 
 Depois disso, o próximo passo será transformar este planejamento em arquivos separados dentro da pasta `docs/`, mantendo o `README.md` como porta de entrada do projeto.
-

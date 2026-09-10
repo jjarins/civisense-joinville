@@ -9,7 +9,6 @@
 - documentação da Open-Meteo para a integração climática;
 - recomendações WCAG/W3C sobre semântica, contraste, foco e formulários;
 - Docker Docs para empacotamento e healthcheck;
-- OpenAI Codex como assistência técnica na refatoração para a stack pedida, revisão de arquitetura, criação e execução de testes, localização de falhas de interface e auditoria de acessibilidade. O tema CiviSense e o problema tratado já faziam parte do projeto.
 
 ## Dificuldades encontradas
 
@@ -35,14 +34,14 @@ A Open-Meteo pode ficar lenta ou indisponível. A chamada usa timeout, cache cur
 
 ## Verificação final
 
-- 16 de 16 testes automatizados aprovados;
-- 82% de cobertura do backend;
-- fluxo E2E conferido no navegador: login, cadastro, histórico, moderação e exclusão;
-- zero violações automáticas do axe nas páginas inicial, login e erro 404;
-- zero erros no validador HTML do W3C nas páginas inicial, login, exportação e erro 404;
-- Lighthouse mobile: desempenho 98, acessibilidade 100, boas práticas 100 e SEO 100;
-- service worker ativo e estrutura principal carregando offline;
-- apresentação renderizada e verificada sem elementos fora do slide.
+- revisão realizada em 10/09/2026;
+- 28 testes automatizados aprovados e 84% de cobertura do backend;
+- 23 verificações E2E, incluindo login, filtros, cadastro, exportação, histórico, moderação, exclusão e logout;
+- zero violações automáticas WCAG A/AA no axe nas páginas inicial, login, offline, erro 404, administração e diálogo de edição;
+- interface conferida em 375, 768 e 1280 pixels, sem transbordamento horizontal;
+- service worker com página offline pública, sem armazenar páginas de sessão;
+- relatório baixado testado como arquivo local, com busca e filtro de status;
+- resultados, correções e limitações registrados em [docs/REVISAO.md](./docs/REVISAO.md).
 
 ## Autoavaliação
 

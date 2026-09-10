@@ -1,6 +1,6 @@
 (() => {
   const root = document.querySelector("[data-dashboard]");
-  if (!root || typeof window.L === "undefined") return;
+  if (!root) return;
 
   const API = window.CiviSenseAPI;
   const filterForm = document.querySelector("#filter-form");
@@ -13,12 +13,13 @@
   let requestController = null;
   let debounceId = null;
 
-  const map = window.L.map("occurrence-map", { scrollWheelZoom: false }).setView([-26.3044, -48.8464], 12);
-  window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  const map = window.L?.map("occurrence-map", { scrollWheelZoom: false }).setView([-26.3044, -48.8464], 12);
+  if (map) window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     maxZoom: 19,
   }).addTo(map);
-  const markerLayer = window.L.layerGroup().addTo(map);
+  const markerLayer = map ? window.L.layerGroup().addTo(map) : null;
+  if (!map) document.querySelector("#occurrence-map").textContent = "Mapa indisponível. Consulte as ocorrências na lista abaixo.";
 
   const createDialog = document.querySelector("#create-dialog");
   const createForm = document.querySelector("#create-form");
@@ -50,13 +51,14 @@
   async function loadOccurrences() {
     requestController?.abort();
     requestController = new AbortController();
+    const controller = requestController;
     list.setAttribute("aria-busy", "true");
     list.replaceChildren(createElement("p", "loading-state", "Atualizando ocorrências…"));
     const params = filtersAsParams();
     updateExportLink();
     try {
       const data = await API.request(`/api/occurrences${params.size ? `?${params}` : ""}`, {
-        signal: requestController.signal,
+        signal: controller.signal,
       });
       occurrences = data.occurrences;
       renderSummary(data.summary);
@@ -66,10 +68,17 @@
       resultCount.textContent = `${occurrences.length} ocorrência${occurrences.length === 1 ? "" : "s"}`;
     } catch (error) {
       if (error.name === "AbortError") return;
+      markerLayer?.clearLayers();
+      document.querySelectorAll("[data-summary]").forEach((element) => { element.textContent = "—"; });
+      document.querySelector("#neighborhood-ranking").replaceChildren();
+      document.querySelector("#category-ranking").replaceChildren();
       list.replaceChildren(createElement("p", "empty-state", error.message));
       resultCount.textContent = "Falha ao consultar";
     } finally {
-      list.setAttribute("aria-busy", "false");
+      if (controller === requestController) {
+        list.setAttribute("aria-busy", "false");
+        document.querySelector("#summary-grid")?.setAttribute("aria-busy", "false");
+      }
     }
   }
 
@@ -107,6 +116,7 @@
   }
 
   function renderMap(items) {
+    if (!map) return;
     markerLayer.clearLayers();
     const bounds = [];
     items.forEach((item) => {
@@ -117,7 +127,7 @@
         fillColor: item.category_color,
         fillOpacity: 0.94,
       });
-      marker.bindTooltip(`${item.title} — ${item.neighborhood}`);
+      marker.bindTooltip(createElement("span", "", `${item.title} — ${item.neighborhood}`));
       marker.on("click", () => openDetail(item.id));
       marker.addTo(markerLayer);
       bounds.push([item.latitude, item.longitude]);
@@ -144,8 +154,8 @@
       const main = createElement("span", "occurrence-main");
       main.append(
         createElement("span", "eyebrow", item.category_name),
-        createElement("h3", "", item.title),
-        createElement("p", "", item.description),
+        createElement("span", "occurrence-title", item.title),
+        createElement("span", "occurrence-description", item.description),
       );
 
       const meta = createElement("span", "occurrence-meta");
@@ -207,7 +217,7 @@
   }
 
   function initializePicker() {
-    if (!createDialog || pickerMap) return;
+    if (!createDialog || pickerMap || !window.L) return;
     pickerMap = window.L.map("picker-map", { scrollWheelZoom: false }).setView([-26.3044, -48.8464], 13);
     window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -220,23 +230,30 @@
   function setLocation(latitude, longitude) {
     createForm.elements.latitude.value = latitude.toFixed(5);
     createForm.elements.longitude.value = longitude.toFixed(5);
-    if (pickerMarker) pickerMarker.setLatLng([latitude, longitude]);
-    else pickerMarker = window.L.marker([latitude, longitude]).addTo(pickerMap);
+    if (pickerMap) {
+      if (pickerMarker) pickerMarker.setLatLng([latitude, longitude]);
+      else pickerMarker = window.L.marker([latitude, longitude]).addTo(pickerMap);
+    }
   }
 
   function openCreateDialog() {
     createError.hidden = true;
     if (!createForm.elements.happened_at.value) {
-      const localNow = new Date(Date.now() - new Date().getTimezoneOffset() * 60_000);
-      createForm.elements.happened_at.value = localNow.toISOString().slice(0, 16);
+      createForm.elements.happened_at.value = API.dateTimeInput(new Date().toISOString());
     }
     createDialog.showModal();
     initializePicker();
+    window.requestAnimationFrame(() => pickerMap?.invalidateSize());
   }
 
   async function submitOccurrence(event) {
     event.preventDefault();
     if (!createForm.reportValidity()) return;
+    if (!createForm.elements.latitude.value || !createForm.elements.longitude.value) {
+      createError.textContent = "Marque o ponto no mapa ou informe as coordenadas.";
+      createError.hidden = false;
+      return;
+    }
     const submitButton = createForm.querySelector('button[type="submit"]');
     submitButton.disabled = true;
     createError.hidden = true;
@@ -244,6 +261,7 @@
     payload.latitude = Number(payload.latitude);
     payload.longitude = Number(payload.longitude);
     payload.status = "open";
+    payload.happened_at += ":00-03:00";
     try {
       const created = await API.request("/api/occurrences", { method: "POST", body: JSON.stringify(payload) });
       createDialog.close();
@@ -254,7 +272,7 @@
       await loadOccurrences();
       await openDetail(created.id);
     } catch (error) {
-      createError.textContent = error.message;
+      createError.textContent = Object.values(error.fields ?? {}).join(" ") || error.message;
       const firstField = Object.keys(error.fields ?? {})[0];
       if (firstField && createForm.elements[firstField]) createForm.elements[firstField].focus();
       createError.hidden = false;
@@ -308,7 +326,7 @@
     navigator.geolocation.getCurrentPosition(
       (position) => {
         setLocation(position.coords.latitude, position.coords.longitude);
-        pickerMap.setView([position.coords.latitude, position.coords.longitude], 16);
+        pickerMap?.setView([position.coords.latitude, position.coords.longitude], 16);
       },
       () => {
         createError.textContent = "Não foi possível obter sua localização. Marque o ponto no mapa.";

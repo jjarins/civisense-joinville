@@ -44,12 +44,25 @@
   }
 
   function formatDate(value) {
-    const date = new Date(value);
+    const date = parseDate(value);
     if (Number.isNaN(date.getTime())) return value;
     return new Intl.DateTimeFormat("pt-BR", {
       dateStyle: "short",
       timeStyle: "short",
+      timeZone: "America/Sao_Paulo",
     }).format(date);
+  }
+
+  function parseDate(value) {
+    // CURRENT_TIMESTAMP do SQLite é UTC; formulários antigos usam hora de Joinville.
+    if (/^\d{4}-\d{2}-\d{2} /.test(value)) return new Date(value.replace(" ", "T") + "Z");
+    if (!/(Z|[+-]\d{2}:\d{2})$/.test(value)) return new Date(value + "-03:00");
+    return new Date(value);
+  }
+
+  function dateTimeInput(value) {
+    const date = parseDate(value);
+    return new Date(date.getTime() - 3 * 60 * 60 * 1000).toISOString().slice(0, 16);
   }
 
   function statusLabel(status) {
@@ -60,7 +73,7 @@
     return { low: "Baixa", moderate: "Moderada", high: "Alta", critical: "Crítica" }[severity] ?? severity;
   }
 
-  window.CiviSenseAPI = { ApiError, request, showToast, formatDate, statusLabel, severityLabel };
+  window.CiviSenseAPI = { ApiError, request, showToast, formatDate, dateTimeInput, statusLabel, severityLabel };
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => navigator.serviceWorker.register("/service-worker.js").catch(() => undefined));

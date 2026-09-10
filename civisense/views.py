@@ -12,11 +12,17 @@ from flask import (
 
 from civisense.auth import admin_required
 from civisense.db import get_db
+from civisense.models import local_datetime
 from civisense.repositories import OccurrenceRepository
 from civisense.services import OccurrenceService
 
 
 pages_bp = Blueprint("pages", __name__)
+
+
+@pages_bp.app_template_filter("local_datetime")
+def format_local_datetime(value: str) -> str:
+    return local_datetime(value).strftime("%d/%m/%Y %H:%M")
 
 
 def filter_values() -> dict[str, str]:

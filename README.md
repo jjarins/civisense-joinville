@@ -92,7 +92,29 @@ coverage report -m
 
 Os testes cobrem autenticação, permissões, CSRF, validações, chaves estrangeiras, tentativa de SQL Injection, CRUD, histórico, exportação offline, headers de segurança, limite de payload, páginas de erro e integração externa simulada.
 
-Resultado da verificação final: 16/16 testes, 82% de cobertura, zero erros HTML no W3C, zero violações automáticas no axe e Lighthouse mobile com 98 em desempenho e 100 em acessibilidade, boas práticas e SEO.
+Revisão de 10/09/2026: **28 testes aprovados**, **84% de cobertura do backend**, **23 verificações end-to-end** e nenhuma violação automática WCAG A/AA nas seis páginas e estados avaliados com axe. Os detalhes e limites estão em [docs/REVISAO.md](./docs/REVISAO.md).
+
+### End-to-end no navegador
+
+Requer Node.js/npm e Chrome. Use um banco separado para os testes. No PowerShell, com o ambiente Python ativado:
+
+```powershell
+$env:CIVISENSE_DATABASE_PATH = "./instance/e2e.sqlite3"
+python seed.py
+waitress-serve --host=127.0.0.1 --port=5091 run:app
+```
+
+Em outro terminal, na raiz do projeto:
+
+```powershell
+New-Item -ItemType Directory -Force output/playwright
+npx --yes --package @playwright/cli@0.1.19 playwright-cli -s=civisense-e2e open http://127.0.0.1:5091
+npx --yes --package @playwright/cli@0.1.19 playwright-cli -s=civisense-e2e run-code --filename tests/browser-review.js
+npx --yes --package @playwright/cli@0.1.19 playwright-cli -s=civisense-e2e eval "JSON.parse(localStorage.getItem('civisense-e2e-results'))"
+npx --yes --package @playwright/cli@0.1.19 playwright-cli -s=civisense-e2e close
+```
+
+O roteiro testa consulta, filtros, cadastro, moderação, histórico, exclusão, exportação e modo offline. Ao concluir, o resultado informa `passed: 23`. Capturas e o relatório baixado ficam em `output/playwright/`, fora do Git. Os dados criados pelo roteiro são removidos ao final de uma execução bem-sucedida.
 
 ## Docker — bônus
 
@@ -102,6 +124,14 @@ docker run --rm -p 5000:5000 -v civisense-data:/app/data civisense-joinville
 ```
 
 O container executa o seed de forma idempotente, usa Waitress, roda como usuário sem privilégios e inclui `HEALTHCHECK`.
+
+## Configuração de ambiente e hospedagem
+
+`SECRET_KEY` deve ser uma chave aleatória e estável, definida no ambiente ou no `.env`. Sem ela, o modo local gera uma chave por processo: reiniciar o servidor encerra as sessões e processos diferentes não compartilham os logins. Gere uma chave com `python -c "import secrets; print(secrets.token_hex(32))"` e mantenha o valor fora do Git.
+
+A configuração incluída para Vercel usa SQLite em `/tmp/civisense` e inclui dados demonstrativos. Esse armazenamento é temporário e não é adequado para relatos reais: reinicializações podem perder alterações e instâncias distintas podem apresentar bases diferentes. Para avaliação com persistência, use a execução local ou Docker com volume. Uma implantação pública permanente exige banco persistente compartilhado, contas próprias e `SECRET_KEY` configurada. Em HTTPS, ative cookies seguros com `FLASK_ENV=production`; na Vercel, isso é automático.
+
+O modo offline exibe uma página de reconexão e permite usar relatórios já baixados. Páginas autenticadas, tokens e respostas da API não são armazenados pelo service worker.
 
 ## API REST
 

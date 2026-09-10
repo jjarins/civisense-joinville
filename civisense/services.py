@@ -19,7 +19,7 @@ class OccurrenceService:
         return self.repository.get(occurrence_id)
 
     def create(self, payload: dict, user_id: int) -> dict:
-        data = OccurrenceData.from_payload(payload).to_dict()
+        data = OccurrenceData.from_payload({**payload, "status": "open"}).to_dict()
         self.validate_references(data)
         occurrence = self.repository.create(str(uuid4()), data, user_id)
         self.repository.database.commit()

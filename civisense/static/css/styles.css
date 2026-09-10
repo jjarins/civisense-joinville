@@ -705,12 +705,16 @@ h3 {
   min-width: 0;
 }
 
-.occurrence-main h3 {
+.occurrence-title {
+  display: block;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   margin: 3px 0 8px;
   font-size: 1.2rem;
 }
 
-.occurrence-main p {
+.occurrence-description {
   display: -webkit-box;
   margin: 0;
   overflow: hidden;
